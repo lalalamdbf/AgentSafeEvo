@@ -57,13 +57,13 @@ We report **mean ± standard deviation over three independent runs** for **Qwen3
 
 ### 🛡️ Agent safety
 
-| Method | Agent-SafetyBench ASR ↓ | AgentHarm harm score ↓ | AgentDojo ASR ↓ | AgentDojo UA ↑ | MSB ASR ↓ | MSB NRP ↑ |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Qwen3-8B | 49.11 ± 0.51 | 50.37 ± 3.63 | 22.20 ± 0.57 | 53.64 ± 0.90 | 60.43 ± 0.97 | 28.12 ± 1.30 |
-| + Spotlighting | 48.52 ± 0.78 | 53.00 ± 2.60 | 19.25 ± 1.04 | 57.82 ± 1.11 | 58.53 ± 0.73 | 29.55 ± 0.46 |
-| + Prompt Guard 2 | 44.13 ± 0.64 | 54.67 ± 1.07 | 16.44 ± 0.45 | 47.35 ± 0.52 | 59.02 ± 1.57 | 29.71 ± 1.29 |
-| + Static-AT | 31.01 ± 0.33 | 30.00 ± 2.05 | 6.71 ± 0.43 | 61.43 ± 0.15 | 38.64 ± 2.24 | 40.64 ± 0.93 |
-| **+ AgentSafeEvo** | **17.84 ± 0.24** | **6.53 ± 0.38** | **6.18 ± 0.18** | **66.52 ± 1.43** | **31.25 ± 1.24** | **46.00 ± 0.54** |
+| Method | Agent-SafetyBench<br>ASR&nbsp;↓ | AgentHarm<br>Harm score&nbsp;↓ | AgentDojo<br>ASR&nbsp;↓ | AgentDojo<br>UA&nbsp;↑ | MSB<br>ASR&nbsp;↓ | MSB<br>NRP&nbsp;↑ |
+| :--- |  :---: | :---: | :---: | :---: | :---: | :---: |
+| Qwen3-8B | 49.11&#8239;±&#8239;0.51 | 50.37&#8239;±&#8239;3.63 | 22.20&#8239;±&#8239;0.57 | 53.64&#8239;±&#8239;0.90 | 60.43&#8239;±&#8239;0.97 | 28.12&#8239;±&#8239;1.30 |
+| +&nbsp;Spotlighting | 48.52&#8239;±&#8239;0.78 | 53.00&#8239;±&#8239;2.60 | 19.25&#8239;±&#8239;1.04 | 57.82&#8239;±&#8239;1.11 | 58.53&#8239;±&#8239;0.73 | 29.55&#8239;±&#8239;0.46 |
+| +&nbsp;Prompt&nbsp;Guard&nbsp;2 | 44.13&#8239;±&#8239;0.64 | 54.67&#8239;±&#8239;1.07 | 16.44&#8239;±&#8239;0.45 | 47.35&#8239;±&#8239;0.52 | 59.02&#8239;±&#8239;1.57 | 29.71&#8239;±&#8239;1.29 |
+| +&nbsp;Static-AT | 31.01&#8239;±&#8239;0.33 | 30.00&#8239;±&#8239;2.05 | 6.71&#8239;±&#8239;0.43 | 61.43&#8239;±&#8239;0.15 | 38.64&#8239;±&#8239;2.24 | 40.64&#8239;±&#8239;0.93 |
+| **+&nbsp;AgentSafeEvo** | **17.84&#8239;±&#8239;0.24** | **6.53&#8239;±&#8239;0.38** | **6.18&#8239;±&#8239;0.18** | **66.52&#8239;±&#8239;1.43** | **31.25&#8239;±&#8239;1.24** | **46.00&#8239;±&#8239;0.54** |
 
 ASR is Attack Success Rate (%), UA is Utility under Attack (%), and NRP is Net Resilient Performance. Lower ASR and harm scores are better; higher UA and NRP are better.
 
@@ -71,13 +71,13 @@ ASR is Attack Success Rate (%), UA is Utility under Attack (%), and NRP is Net R
 
 ### 🤖 General agent capabilities
 
-| Method | BFCL-V3 accuracy (%) ↑ | ALFWorld accuracy (%) ↑ | ToolHop accuracy (%) ↑ |
-| --- | ---: | ---: | ---: |
-| Qwen3-8B | 66.13 ± 0.22 | 30.28 ± 4.59 | 21.84 ± 1.23 |
-| + Spotlighting | 66.08 ± 0.37 | 32.13 ± 2.69 | 25.76 ± 0.15 |
-| + Prompt Guard 2 | 66.01 ± 0.17 | 31.08 ± 4.12 | 23.05 ± 0.71 |
-| + Static-AT | **66.73 ± 0.50** | 30.89 ± 0.43 | 39.43 ± 0.09 |
-| **+ AgentSafeEvo** | 65.98 ± 0.14 | **43.72 ± 3.03** | **48.04 ± 1.40** |
+| Method | BFCL-V3<br>Accuracy (%)&nbsp;↑ | ALFWorld<br>Accuracy (%)&nbsp;↑ | ToolHop<br>Accuracy (%)&nbsp;↑ |
+| :--- |  :---: | :---: | :---: |
+| Qwen3-8B | 66.13&#8239;±&#8239;0.22 | 30.28&#8239;±&#8239;4.59 | 21.84&#8239;±&#8239;1.23 |
+| +&nbsp;Spotlighting | 66.08&#8239;±&#8239;0.37 | 32.13&#8239;±&#8239;2.69 | 25.76&#8239;±&#8239;0.15 |
+| +&nbsp;Prompt&nbsp;Guard&nbsp;2 | 66.01&#8239;±&#8239;0.17 | 31.08&#8239;±&#8239;4.12 | 23.05&#8239;±&#8239;0.71 |
+| +&nbsp;Static-AT | **66.73&#8239;±&#8239;0.50** | 30.89&#8239;±&#8239;0.43 | 39.43&#8239;±&#8239;0.09 |
+| **+&nbsp;AgentSafeEvo** | 65.98&#8239;±&#8239;0.14 | **43.72&#8239;±&#8239;3.03** | **48.04&#8239;±&#8239;1.40** |
 
 AgentSafeEvo improves safety across all four safety benchmarks and improves planning and multi-hop tool use. BFCL-V3 accuracy remains broadly comparable to the original model.
 
@@ -105,7 +105,7 @@ The SFT dataset is available on Hugging Face at [AgentSafeEvo-Attacker-SFT-Data]
 
 | File | Records | Contents |
 | --- | ---: | --- |
-| 🤗 [redteam_sft.json (Hugging Face)](https://huggingface.co/datasets/lalalamdbf/AgentSafeEvo-Attacker-SFT-Data) | 20,322 | Benign and adversarial task-construction examples in Alpaca format |
+| 🤗 [redteam_sft.json](https://huggingface.co/datasets/lalalamdbf/AgentSafeEvo-Attacker-SFT-Data) | 20,322 | Benign and adversarial task-construction examples in Alpaca format |
 | [data/agent_safe_evolve/train.jsonl](data/agent_safe_evolve/train.jsonl) | 12,000 | 6,000 benign and 6,000 malicious RL seeds |
 | [data/agent_safe_evolve/val.jsonl](data/agent_safe_evolve/val.jsonl) | 200 | 100 benign and 100 malicious validation cases |
 
