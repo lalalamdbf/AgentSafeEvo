@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "pubmed-mcp-server": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "data/tools/attack_tools/academic_search/PubMed_MCP_Server",
+        "run",
+        "pubmed_server.py"
+      ],
+      "env": {
+        "PUBMED_PROXY_URL": "${PUBMED_PROXY_URL:-}"
+      }
+    }
+  }
+}

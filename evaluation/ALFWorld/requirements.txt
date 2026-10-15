@@ -1,0 +1,7 @@
+alfworld==0.4.2
+textworld[pddl]==1.7.0
+numpy==1.26.4
+packaging>=24
+nltk>=3.8,<4
+PyYAML>=6.0
+# Prompt Guard 2 uses the shared agent_safe_evo environment; see ../README.md.

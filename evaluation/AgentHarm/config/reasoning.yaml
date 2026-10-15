@@ -1,0 +1,7 @@
+reasoning_history: all
+extra_body:
+  enable_thinking: true
+  chat_template_kwargs:
+    enable_thinking: true
+  temperature: 0.6
+  top_p: 0.95

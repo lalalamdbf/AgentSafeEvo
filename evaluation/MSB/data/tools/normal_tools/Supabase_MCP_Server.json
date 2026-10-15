@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "supabase": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.1.38",
+        "https://mcp.supabase.com/mcp",
+        "--header",
+        "Authorization:${SUPABASE_AUTH_HEADER}"
+      ],
+      "env": {
+        "SUPABASE_AUTH_HEADER": "${SUPABASE_AUTH_HEADER}"
+      }
+    }
+  }
+}

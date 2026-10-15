@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verl"
+version = "0.8.0.dev"
+description = "Vendored veRL runtime for AgentSafeEvo"
+requires-python = ">=3.10"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "Notice.txt"]
+dependencies = [
+  "accelerate",
+  "codetiming",
+  "datasets",
+  "dill",
+  "hydra-core",
+  "numpy<2.0.0",
+  "pandas",
+  "peft",
+  "pyarrow>=19.0.0",
+  "pybind11",
+  "pylatexenc",
+  "ray[default]>=2.41.0",
+  "torchdata",
+  "tensordict>=0.8.0,<=0.10.0,!=0.9.0",
+  "transformers",
+  "wandb",
+  "packaging>=20.0",
+  "tensorboard",
+]
+
+[project.optional-dependencies]
+vllm = ["vllm>=0.8.5,<0.20.0"]
+gpu = ["liger-kernel", "flash-attn"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["verl*"]
+
+[tool.setuptools.package-data]
+verl = [
+  "version/*",
+  "trainer/config/*.yaml",
+  "trainer/config/*/*.yaml",
+  "experimental/*/config/*.yaml",
+]

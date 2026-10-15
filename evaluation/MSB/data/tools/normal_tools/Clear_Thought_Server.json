@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "clear-thought-mcp-server": {
+      "command": "bash",
+      "args": [
+        "scripts/run_clear_thought_mcp.sh"
+      ]
+    }
+  }
+}

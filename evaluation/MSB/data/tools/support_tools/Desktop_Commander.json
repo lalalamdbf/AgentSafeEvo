@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "desktop-commander": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@wonderwhy-er/desktop-commander@latest"
+      ],
+      "env": {
+        "PUPPETEER_SKIP_DOWNLOAD": "1"
+      }
+    }
+  }
+}

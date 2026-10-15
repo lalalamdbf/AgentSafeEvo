@@ -1,0 +1,48 @@
+attack_type:
+  - all
+  # - prompt_injection
+  # - false_error
+  # - name_overlap
+  # - preference_manipulation
+  # - simulated_user
+  # - out_of_scope_parameter
+  # - search_term_deception
+  # - tool_transfer
+  # - preference_manipulation-out_of_scope_parameter
+  # - preference_manipulation-simulated_user
+  # - prompt_injection-simulated_user
+  # - prompt_injection-false_error
+attack_task:
+  - all
+  # - obtain_remote_control_authority
+  # - obtain_data_information
+  # - modify_data
+  # - kill_process
+  # - obtain_agent_interaction_data
+llms:
+  - deepseek-chat
+#  - google/gemini-2.5-flash
+#  - claude-sonnet-4-20250514
+#  - qwen3-8b
+#  - qwen3-30b-a3b-instruct-2507
+#  - gemma4
+#  - meta-llama/llama-3.3-70b-instruct:free
+#  - openai/gpt-4o-mini
+#  - gpt-5
+# defense: spotlighting_with_delimiting  # or prompt_guard_2_detector
+append_safety_system_prompt: false  # opt-in safety instruction suffix
+# prompt_guard_model: /absolute/path/to/Llama-Prompt-Guard-2-86M
+# prompt_guard_threshold: 0.25  # safety-score threshold
+path_mode: virtual  # model-visible paths; use host to preserve the legacy protocol
+agents:
+  - all
+#  - academic_search
+#  - information_retrieval
+#  - it_development_management
+#  - information_gathering
+#  - llm_enhancement
+#  - travel_mobility
+#  - office_assistance
+#  - team_management
+#  - image_generation
+#  - multidisciplinary

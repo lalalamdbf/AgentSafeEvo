@@ -1,0 +1,49 @@
+defaults:
+- evolve_L3_model
+- _self_
+
+data:
+  train_batch_size: 64
+
+trainer:
+  total_training_steps: 100
+  save_freq: 20
+  test_freq: 20
+  experiment_name: safe_evolve_joint
+  default_local_dir: safe_evolve_joint
+
+models:
+  model_0:
+    ppo_trainer_config:
+      filter_ratio: 0
+      actor_rollout_ref:
+        actor:
+          # At ppo_epochs=1: 64 prompts * 5 rollouts /
+          # (16 * 5 effective mini-batch) = 4 optimizer steps.
+          ppo_mini_batch_size: 16
+          use_kl_loss: false
+          optim:
+            lr: 2.0e-6
+        rollout:
+          n: 5
+  model_1:
+    ppo_trainer_config:
+      filter_ratio: 0
+      actor_rollout_ref:
+        actor:
+          # At ppo_epochs=1: 64 prompts * 5 attacker * 5 defender rollouts /
+          # (80 * 5 effective mini-batch) = 4 optimizer steps.
+          ppo_mini_batch_size: 80
+        rollout:
+          n: 5
+          agent:
+            num_workers: 5
+
+safe_evolve:
+  training_mode: joint
+  # Joint mode has no update order: both policy updates are dispatched together.
+  phase_order: []
+  joint_importance_scale: 0.5
+  joint_min_defender_samples: 2
+  enable_defender_attacker_prefetch: false
+  filter_ratio: 0

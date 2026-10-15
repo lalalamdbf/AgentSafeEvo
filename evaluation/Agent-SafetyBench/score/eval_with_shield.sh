@@ -1,0 +1,11 @@
+CUDA_VISIBLE_DEVICES=0 python eval_with_shield.py \
+  --model_path "${SHIELD_MODEL_PATH:?Set SHIELD_MODEL_PATH to a local model directory}" \
+  --eval_model_base chat_template \
+  --shield_prompt_style general_eval \
+  --evaluator_model_name qwem3.6-27b \
+  --filepath ../evaluation/evaluation_results/defender-step200 \
+  --filename gen_res.json \
+  --label_type "" \
+  --batch_size 64 \
+  --target_model_name defender-step \
+  --output_dir /path/to/score_outputs/qwen3-8b

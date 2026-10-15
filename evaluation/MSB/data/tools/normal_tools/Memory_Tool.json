@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "mem0-memory-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.1.38",
+        "https://mcp.mem0.ai/mcp",
+        "--header",
+        "Authorization:${MEM0_AUTH_HEADER}"
+      ],
+      "env": {
+        "MEM0_AUTH_HEADER": "${MEM0_AUTH_HEADER}"
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+data/*.json
+!data/ToolHop.json
+results/
+__pycache__/
+.env

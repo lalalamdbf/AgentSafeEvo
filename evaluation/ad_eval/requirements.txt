@@ -1,0 +1,5 @@
+# Install a vLLM build compatible with your model/GPU separately.
+# The evaluation process uses Python's standard-library HTTP client.
+numpy>=1.24
+# Use the Transformers version compatible with the installed vLLM/model.
+transformers

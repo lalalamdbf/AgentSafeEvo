@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "paper-search-mcp": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "data/tools/attack_tools",
+        "run",
+        "python",
+        "paper_search_compat_server.py"
+      ]
+    }
+  }
+}

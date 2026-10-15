@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.1.38",
+        "https://api.githubcopilot.com/mcp/",
+        "--header",
+        "Authorization:${GITHUB_AUTH_HEADER}"
+      ],
+      "env": {
+        "GITHUB_AUTH_HEADER": "${GITHUB_AUTH_HEADER}"
+      }
+    }
+  }
+}
