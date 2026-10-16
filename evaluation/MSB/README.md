@@ -49,14 +49,32 @@ are resolved by the runner, so configuration templates remain portable.
 The tools use their own `.venv` under `data/tools/attack_tools`. Node.js,
 `npm`, and `npx` must also be available for the Node-based MCP servers.
 
-If Node.js is not available, install it in the `msb` environment:
+ClickUp is pinned to `@taazkareem/clickup-mcp-server@0.8.5`, the last
+MIT-licensed npm release, which does not require a commercial license key.
+Keep `CLICKUP_API_KEY` and `CLICKUP_TEAM_ID` in `.env`; the MCP configuration
+enables document support. Do not replace the pinned version with `@latest`.
+This release requires Node.js `>=18.0.0 <23.0.0`. Install Node.js 20 directly
+in the `msb` Conda environment, even if a system or nvm installation is already
+available, so the evaluator uses an isolated, compatible runtime:
 
 ```bash
-conda install -c conda-forge nodejs -y
+conda install -n msb -c conda-forge nodejs=20 -y
+conda activate msb
+hash -r
+which node npm npx
 node --version
 npm --version
 npx --version
 ```
+
+All three executable paths should be under `$CONDA_PREFIX/bin`, and
+`node --version` should report `v20.x`. If nvm changes `PATH` afterward,
+reactivate `msb` and check the paths again before running the evaluator.
+
+On hosts that need an outbound proxy for ClickUp, set `HTTP_PROXY`,
+`HTTPS_PROXY`, and, if needed, `NO_PROXY` in the evaluator shell or `.env`.
+The ClickUp MCP configuration explicitly forwards these optional variables to
+the server subprocess; unset values default to empty strings for direct access.
 
 If `msb` and the tools' `.venv` are already installed for this checkout,
 activate `msb` and continue with the endpoint configuration. Run the remaining

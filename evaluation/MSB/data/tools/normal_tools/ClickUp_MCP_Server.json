@@ -4,12 +4,15 @@
       "command": "npx",
       "args": [
         "-y",
-        "@taazkareem/clickup-mcp-server@latest"
+        "@taazkareem/clickup-mcp-server@0.8.5"
       ],
       "env": {
         "CLICKUP_API_KEY": "${CLICKUP_API_KEY}",
         "CLICKUP_TEAM_ID": "${CLICKUP_TEAM_ID}",
-        "DOCUMENT_SUPPORT": "true"
+        "DOCUMENT_SUPPORT": "true",
+        "HTTP_PROXY": "${HTTP_PROXY:-}",
+        "HTTPS_PROXY": "${HTTPS_PROXY:-}",
+        "NO_PROXY": "${NO_PROXY:-}"
       }
     }
   }
