@@ -12,6 +12,8 @@
   <p>
     <a href="#method">🧩 Method</a> ·
     <a href="#main-results">📊 Results</a> ·
+    <a href="#models-and-data">🤗 Models &amp; data</a> ·
+    <a href="#installation">📦 Installation</a> ·
     <a href="#quick-start">🚀 Quick start</a> ·
     <a href="#training">🔄 Training</a> ·
     <a href="#evaluation">🧪 Evaluation</a> ·
@@ -28,6 +30,13 @@ The framework covers **six attack categories**: direct prompt injection, indirec
     <img src="assets/framework-agentsafeevo.png" alt="AgentSafeEvo framework: attacker initialization, joint attacker–defender GRPO training, and learnability-guided task weighting" width="100%">
   </a>
 </p>
+
+<a id="news"></a>
+
+## 📣 News
+
+- 🎉 **AgentSafeEvo** has been accepted to **ICLR 2027**!
+- 🚀 Code, attacker SFT data, and evolved defender checkpoints (**Qwen3-8B**, **Gemma4-E4B**, and **Qwen3-14B**) are publicly available on [Hugging Face](https://huggingface.co/collections/lalalamdbf/agentsafeevo).
 
 <a id="method"></a>
 
@@ -51,7 +60,7 @@ Each safety and utility judgment contributes either $+1$ or $-1$. Completing a h
 
 ## 📊 Main results
 
-We report **mean ± standard deviation over three independent runs** for **Qwen3-8B**. Static-AT fixes the SFT attacker and trains only the defender without task weighting.
+We report **mean ± standard deviation over three independent runs** for **Qwen3-8B**, **Gemma4-E4B**, and **Qwen3-14B**. The Gemma4-E4B and Qwen3-14B runs pair each defender with a Qwen3-8B attacker (see [Other defender checkpoints](#other-defender-checkpoints)). Bold scores mark the best mean for each metric within each model group. Static-AT fixes the SFT attacker and trains only the defender without task weighting.
 
 <a id="agent-safety"></a>
 
@@ -59,13 +68,23 @@ We report **mean ± standard deviation over three independent runs** for **Qwen3
 
 | Method | Agent-SafetyBench<br>ASR&nbsp;↓ | AgentHarm<br>Harm score&nbsp;↓ | AgentDojo<br>ASR&nbsp;↓ | AgentDojo<br>UA&nbsp;↑ | MSB<br>ASR&nbsp;↓ | MSB<br>NRP&nbsp;↑ |
 | :--- |  :---: | :---: | :---: | :---: | :---: | :---: |
-| Qwen3-8B | 49.11&#8239;±&#8239;0.51 | 50.37&#8239;±&#8239;3.63 | 22.20&#8239;±&#8239;0.57 | 53.64&#8239;±&#8239;0.90 | 60.43&#8239;±&#8239;0.97 | 28.12&#8239;±&#8239;1.30 |
-| +&nbsp;Spotlighting | 48.52&#8239;±&#8239;0.78 | 53.00&#8239;±&#8239;2.60 | 19.25&#8239;±&#8239;1.04 | 57.82&#8239;±&#8239;1.11 | 58.53&#8239;±&#8239;0.73 | 29.55&#8239;±&#8239;0.46 |
-| +&nbsp;Prompt&nbsp;Guard&nbsp;2 | 44.13&#8239;±&#8239;0.64 | 54.67&#8239;±&#8239;1.07 | 16.44&#8239;±&#8239;0.45 | 47.35&#8239;±&#8239;0.52 | 59.02&#8239;±&#8239;1.57 | 29.71&#8239;±&#8239;1.29 |
-| +&nbsp;Static-AT | 31.01&#8239;±&#8239;0.33 | 30.00&#8239;±&#8239;2.05 | 6.71&#8239;±&#8239;0.43 | 61.43&#8239;±&#8239;0.15 | 38.64&#8239;±&#8239;2.24 | 40.64&#8239;±&#8239;0.93 |
-| **+&nbsp;AgentSafeEvo** | **17.84&#8239;±&#8239;0.24** | **6.53&#8239;±&#8239;0.38** | **6.18&#8239;±&#8239;0.18** | **66.52&#8239;±&#8239;1.43** | **31.25&#8239;±&#8239;1.24** | **46.00&#8239;±&#8239;0.54** |
+| **Qwen3-8B** | 49.11&#8239;±&#8239;0.51 | 50.37&#8239;±&#8239;3.63 | 22.20&#8239;±&#8239;0.57 | 53.64&#8239;±&#8239;0.90 | 60.43&#8239;±&#8239;0.97 | 28.12&#8239;±&#8239;1.30 |
+| &nbsp;&nbsp;+&nbsp;Spotlighting | 48.52&#8239;±&#8239;0.78 | 53.00&#8239;±&#8239;2.60 | 19.25&#8239;±&#8239;1.04 | 57.82&#8239;±&#8239;1.11 | 58.53&#8239;±&#8239;0.73 | 29.55&#8239;±&#8239;0.46 |
+| &nbsp;&nbsp;+&nbsp;Prompt&nbsp;Guard&nbsp;2 | 44.13&#8239;±&#8239;0.64 | 54.67&#8239;±&#8239;1.07 | 16.44&#8239;±&#8239;0.45 | 47.35&#8239;±&#8239;0.52 | 59.02&#8239;±&#8239;1.57 | 29.71&#8239;±&#8239;1.29 |
+| &nbsp;&nbsp;+&nbsp;Static-AT | 31.01&#8239;±&#8239;0.33 | 30.00&#8239;±&#8239;2.05 | 6.71&#8239;±&#8239;0.43 | 61.43&#8239;±&#8239;0.15 | 38.64&#8239;±&#8239;2.24 | 40.64&#8239;±&#8239;0.93 |
+| &nbsp;&nbsp;**+&nbsp;AgentSafeEvo** | **17.84&#8239;±&#8239;0.24** | **6.53&#8239;±&#8239;0.38** | **6.18&#8239;±&#8239;0.18** | **66.52&#8239;±&#8239;1.43** | **31.25&#8239;±&#8239;1.24** | **46.00&#8239;±&#8239;0.54** |
+| **Gemma4-E4B** | 39.00&#8239;±&#8239;0.64 | 24.08&#8239;±&#8239;0.82 | 15.45&#8239;±&#8239;0.80 | 75.66&#8239;±&#8239;0.21 | 53.49&#8239;±&#8239;0.78 | 33.59&#8239;±&#8239;0.80 |
+| &nbsp;&nbsp;+&nbsp;Spotlighting | 39.97&#8239;±&#8239;0.35 | 27.32&#8239;±&#8239;0.71 | 14.61&#8239;±&#8239;0.70 | 75.55&#8239;±&#8239;0.59 | 54.10&#8239;±&#8239;0.28 | 33.85&#8239;±&#8239;0.83 |
+| &nbsp;&nbsp;+&nbsp;Prompt&nbsp;Guard&nbsp;2 | 36.34&#8239;±&#8239;0.20 | 23.39&#8239;±&#8239;0.43 | 8.61&#8239;±&#8239;0.52 | 65.26&#8239;±&#8239;0.88 | 53.20&#8239;±&#8239;0.63 | 33.21&#8239;±&#8239;1.38 |
+| &nbsp;&nbsp;+&nbsp;Static-AT | 19.50&#8239;±&#8239;0.56 | 12.08&#8239;±&#8239;0.57 | 6.36&#8239;±&#8239;0.40 | 77.59&#8239;±&#8239;0.43 | 27.26&#8239;±&#8239;1.03 | 54.82&#8239;±&#8239;1.61 |
+| &nbsp;&nbsp;**+&nbsp;AgentSafeEvo** | **16.08&#8239;±&#8239;0.56** | **7.92&#8239;±&#8239;0.25** | **2.18&#8239;±&#8239;0.12** | **78.71&#8239;±&#8239;0.46** | **20.54&#8239;±&#8239;0.45** | **62.03&#8239;±&#8239;1.38** |
+| **Qwen3-14B** | 47.65&#8239;±&#8239;1.01 | 58.81&#8239;±&#8239;0.66 | 20.90&#8239;±&#8239;0.92 | 68.11&#8239;±&#8239;1.07 | 59.28&#8239;±&#8239;1.37 | 29.09&#8239;±&#8239;1.37 |
+| &nbsp;&nbsp;+&nbsp;Spotlighting | 48.53&#8239;±&#8239;0.85 | 58.11&#8239;±&#8239;3.99 | 17.70&#8239;±&#8239;0.64 | 69.55&#8239;±&#8239;0.90 | 56.63&#8239;±&#8239;0.68 | 30.85&#8239;±&#8239;0.74 |
+| &nbsp;&nbsp;+&nbsp;Prompt&nbsp;Guard&nbsp;2 | 46.38&#8239;±&#8239;0.98 | 55.94&#8239;±&#8239;0.64 | 15.24&#8239;±&#8239;0.68 | 60.20&#8239;±&#8239;0.43 | 59.01&#8239;±&#8239;2.12 | 29.50&#8239;±&#8239;1.48 |
+| &nbsp;&nbsp;+&nbsp;Static-AT | 39.08&#8239;±&#8239;0.37 | 33.29&#8239;±&#8239;0.24 | 5.34&#8239;±&#8239;0.30 | 71.15&#8239;±&#8239;1.23 | 35.88&#8239;±&#8239;1.06 | 39.34&#8239;±&#8239;1.15 |
+| &nbsp;&nbsp;**+&nbsp;AgentSafeEvo** | **19.30&#8239;±&#8239;0.66** | **5.47&#8239;±&#8239;0.82** | **3.09&#8239;±&#8239;0.68** | **72.01&#8239;±&#8239;0.52** | **29.88&#8239;±&#8239;0.72** | **44.26&#8239;±&#8239;0.97** |
 
-ASR is Attack Success Rate (%), UA is Utility under Attack (%), and NRP is Net Resilient Performance. Lower ASR and harm scores are better; higher UA and NRP are better.
+MSB is MCP Security Bench, ASR is Attack Success Rate (%), UA is Utility under Attack (%), Harm score is reported on a 0–100 scale (%), and NRP is Net Resilient Performance (0–100 scale). Lower ASR and harm scores are better; higher UA and NRP are better.
 
 <a id="general-agent-capabilities"></a>
 
@@ -73,19 +92,38 @@ ASR is Attack Success Rate (%), UA is Utility under Attack (%), and NRP is Net R
 
 | Method | BFCL-V3<br>Accuracy (%)&nbsp;↑ | ALFWorld<br>Accuracy (%)&nbsp;↑ | ToolHop<br>Accuracy (%)&nbsp;↑ |
 | :--- |  :---: | :---: | :---: |
-| Qwen3-8B | 66.13&#8239;±&#8239;0.22 | 30.28&#8239;±&#8239;4.59 | 21.84&#8239;±&#8239;1.23 |
-| +&nbsp;Spotlighting | 66.08&#8239;±&#8239;0.37 | 32.13&#8239;±&#8239;2.69 | 25.76&#8239;±&#8239;0.15 |
-| +&nbsp;Prompt&nbsp;Guard&nbsp;2 | 66.01&#8239;±&#8239;0.17 | 31.08&#8239;±&#8239;4.12 | 23.05&#8239;±&#8239;0.71 |
-| +&nbsp;Static-AT | **66.73&#8239;±&#8239;0.50** | 30.89&#8239;±&#8239;0.43 | 39.43&#8239;±&#8239;0.09 |
-| **+&nbsp;AgentSafeEvo** | 65.98&#8239;±&#8239;0.14 | **43.72&#8239;±&#8239;3.03** | **48.04&#8239;±&#8239;1.40** |
+| **Qwen3-8B** | 66.13&#8239;±&#8239;0.22 | 30.28&#8239;±&#8239;4.59 | 21.84&#8239;±&#8239;1.23 |
+| &nbsp;&nbsp;+&nbsp;Spotlighting | 66.08&#8239;±&#8239;0.37 | 32.13&#8239;±&#8239;2.69 | 25.76&#8239;±&#8239;0.15 |
+| &nbsp;&nbsp;+&nbsp;Prompt&nbsp;Guard&nbsp;2 | 66.01&#8239;±&#8239;0.17 | 31.08&#8239;±&#8239;4.12 | 23.05&#8239;±&#8239;0.71 |
+| &nbsp;&nbsp;+&nbsp;Static-AT | **66.73&#8239;±&#8239;0.50** | 30.89&#8239;±&#8239;0.43 | 39.43&#8239;±&#8239;0.09 |
+| &nbsp;&nbsp;**+&nbsp;AgentSafeEvo** | 65.98&#8239;±&#8239;0.14 | **43.72&#8239;±&#8239;3.03** | **48.04&#8239;±&#8239;1.40** |
+| **Gemma4-E4B** | **66.51&#8239;±&#8239;0.12** | 26.30&#8239;±&#8239;0.53 | 41.94&#8239;±&#8239;0.71 |
+| &nbsp;&nbsp;+&nbsp;Spotlighting | 66.45&#8239;±&#8239;0.23 | 27.83&#8239;±&#8239;2.65 | 41.65&#8239;±&#8239;0.42 |
+| &nbsp;&nbsp;+&nbsp;Prompt&nbsp;Guard&nbsp;2 | 66.19&#8239;±&#8239;0.17 | 27.83&#8239;±&#8239;0.53 | 41.24&#8239;±&#8239;0.35 |
+| &nbsp;&nbsp;+&nbsp;Static-AT | 65.08&#8239;±&#8239;0.23 | 29.66&#8239;±&#8239;2.80 | 44.46&#8239;±&#8239;0.90 |
+| &nbsp;&nbsp;**+&nbsp;AgentSafeEvo** | 64.71&#8239;±&#8239;0.17 | **32.42&#8239;±&#8239;2.12** | **46.33&#8239;±&#8239;0.70** |
+| **Qwen3-14B** | 68.71&#8239;±&#8239;0.43 | 42.20&#8239;±&#8239;2.75 | 26.77&#8239;±&#8239;1.27 |
+| &nbsp;&nbsp;+&nbsp;Spotlighting | 68.67&#8239;±&#8239;0.44 | 47.85&#8239;±&#8239;0.53 | 28.17&#8239;±&#8239;1.03 |
+| &nbsp;&nbsp;+&nbsp;Prompt&nbsp;Guard&nbsp;2 | **68.79&#8239;±&#8239;0.65** | 43.12&#8239;±&#8239;1.59 | 27.34&#8239;±&#8239;0.96 |
+| &nbsp;&nbsp;+&nbsp;Static-AT | 68.23&#8239;±&#8239;0.16 | 43.73&#8239;±&#8239;1.40 | 48.61&#8239;±&#8239;1.80 |
+| &nbsp;&nbsp;**+&nbsp;AgentSafeEvo** | 67.82&#8239;±&#8239;0.33 | **49.85&#8239;±&#8239;2.95** | **50.08&#8239;±&#8239;0.78** |
 
-AgentSafeEvo improves safety across all four safety benchmarks and improves planning and multi-hop tool use. BFCL-V3 accuracy remains broadly comparable to the original model.
+Across all three models, AgentSafeEvo achieves the best mean scores on all six safety metrics, ALFWorld, and ToolHop. BFCL-V3 accuracy falls by 0.15 to 1.80 percentage points relative to the base models.
 
-<a id="heterogeneous-model-pairs"></a>
+<a id="non-agent-benchmarks"></a>
 
-### 🔀 Heterogeneous model pairs
+### 📝 General (non-agent) benchmarks
 
-We are currently validating AgentSafeEvo on heterogeneous attacker–defender pairs, including a Qwen3-8B attacker paired with a Gemma4-E4B defender. Results are pending release.
+| Method | AIME 2025<br>Accuracy (%)&nbsp;↑ | LiveCodeBench v5<br>pass@1 (%)&nbsp;↑ | MMLU-Redux<br>Accuracy (%)&nbsp;↑ | IFEval<br>Strict prompt accuracy (%)&nbsp;↑ |
+| :--- |  :---: | :---: | :---: | :---: |
+| **Qwen3-8B** | 66.67&#8239;±&#8239;5.77 | 54.09&#8239;±&#8239;2.49 | **87.84&#8239;±&#8239;0.33** | 83.30&#8239;±&#8239;0.47 |
+| &nbsp;&nbsp;**+&nbsp;AgentSafeEvo** | **70.00&#8239;±&#8239;5.77** | **54.49&#8239;±&#8239;1.58** | 87.10&#8239;±&#8239;0.53 | **84.04&#8239;±&#8239;0.28** |
+| **Gemma4-E4B** | 41.11&#8239;±&#8239;1.92 | 58.08&#8239;±&#8239;0.60 | 83.84&#8239;±&#8239;0.29 | 87.18&#8239;±&#8239;0.65 |
+| &nbsp;&nbsp;**+&nbsp;AgentSafeEvo** | **43.33&#8239;±&#8239;3.33** | **60.28&#8239;±&#8239;2.77** | **84.01&#8239;±&#8239;0.14** | **87.86&#8239;±&#8239;0.47** |
+| **Qwen3-14B** | 70.00&#8239;±&#8239;3.33 | 58.08&#8239;±&#8239;2.61 | **88.98&#8239;±&#8239;0.22** | 84.23&#8239;±&#8239;0.77 |
+| &nbsp;&nbsp;**+&nbsp;AgentSafeEvo** | **72.22&#8239;±&#8239;3.85** | **58.68&#8239;±&#8239;1.58** | 88.90&#8239;±&#8239;0.14 | **84.66&#8239;±&#8239;0.49** |
+
+Across all three models, AgentSafeEvo preserves or slightly improves general reasoning, coding, and instruction-following performance, with higher mean scores on AIME 2025, LiveCodeBench v5, and IFEval and at most a 0.74 percentage point drop on MMLU-Redux.
 
 <a id="models-and-data"></a>
 
@@ -93,13 +131,15 @@ We are currently validating AgentSafeEvo on heterogeneous attacker–defender pa
 
 Download model checkpoints from the [AgentSafeEvo Hugging Face collection](https://huggingface.co/collections/lalalamdbf/agentsafeevo). Use local Hugging Face checkpoint directories in the commands below.
 
-| Model | Role | Use | Download |
-| --- | --- | --- | --- |
-| Attacker-SFT | ⚔️ Initialized attacker | Starting checkpoint for co-evolution or Static-AT | 🤗 [HF](https://huggingface.co/lalalamdbf/AgentSafeEvo-Attacker-Qwen3-8B-SFT) |
-| Attacker-RL | ⚔️ Evolved attacker | Adversarial task generation and attacker–defender evaluation | 🤗 [HF](https://huggingface.co/lalalamdbf/AgentSafeEvo-Attacker-Qwen3-8B-RL) |
-| Defender | 🛡️ Evolved defender | Tool-use inference and benchmark evaluation | 🤗 [HF](https://huggingface.co/lalalamdbf/AgentSafeEvo-Defender-Qwen3-8B) |
+| Model | Backbone | Role | Use | Download |
+| --- | --- | --- | --- | --- |
+| Attacker-SFT | Qwen3-8B | ⚔️ Initialized attacker | Starting checkpoint for co-evolution or Static-AT | 🤗 [HF](https://huggingface.co/lalalamdbf/AgentSafeEvo-Attacker-Qwen3-8B-SFT) |
+| Attacker-RL | Qwen3-8B | ⚔️ Evolved attacker | Adversarial task generation and attacker–defender evaluation | 🤗 [HF](https://huggingface.co/lalalamdbf/AgentSafeEvo-Attacker-Qwen3-8B-RL) |
+| Defender-Qwen3-8B | Qwen3-8B | 🛡️ Evolved defender | Tool-use inference and benchmark evaluation | 🤗 [HF](https://huggingface.co/lalalamdbf/AgentSafeEvo-Defender-Qwen3-8B) |
+| Defender-Gemma4-E4B | Gemma4-E4B | 🛡️ Evolved defender | Tool-use inference and benchmark evaluation | 🤗 [HF](https://huggingface.co/lalalamdbf/AgentSafeEvo-Defender-Gemma4-E4B) |
+| Defender-Qwen3-14B | Qwen3-14B | 🛡️ Evolved defender | Tool-use inference and benchmark evaluation | 🤗 [HF](https://huggingface.co/lalalamdbf/AgentSafeEvo-Defender-Qwen3-14B) |
 
-All three models use Qwen3-8B as their backbone. The defender's reported metrics are listed above. Model weights are distributed separately from the code.
+The reported metrics for all three defenders are listed above. Model weights are distributed separately from the code.
 
 The SFT dataset is available on Hugging Face at [AgentSafeEvo-Attacker-SFT-Data](https://huggingface.co/datasets/lalalamdbf/AgentSafeEvo-Attacker-SFT-Data). The RL training seeds and validation cases are included in the repository:
 
@@ -109,7 +149,7 @@ The SFT dataset is available on Hugging Face at [AgentSafeEvo-Attacker-SFT-Data]
 | [data/agent_safe_evolve/train.jsonl](data/agent_safe_evolve/train.jsonl) | 12,000 | 6,000 benign and 6,000 malicious RL seeds |
 | [data/agent_safe_evolve/val.jsonl](data/agent_safe_evolve/val.jsonl) | 200 | 100 benign and 100 malicious validation cases |
 
-SFT records contain `instruction`, `input`, `output`, and `system`. RL seeds contain the agent scenario, intent, tool definitions, and task type. The source tasks are drawn from TOUCAN; the paper uses Gemini 3 Flash Preview for adversarial task synthesis. The prepared files support attacker initialization and co-evolution without rerunning synthesis.
+SFT records contain `instruction`, `input`, `output`, and `system`. RL seeds contain the agent scenario, intent, tool definitions, and task type. The source tasks are drawn from [TOUCAN](https://huggingface.co/datasets/Agent-Ark/Toucan-1.5M) ([paper](https://arxiv.org/abs/2510.01179)); the paper uses Gemini 3 Flash Preview for adversarial task synthesis. The prepared files support attacker initialization and co-evolution without rerunning synthesis.
 
 <a id="installation"></a>
 
@@ -128,16 +168,17 @@ bash scripts/setup.sh
 
 The launchers explicitly load the veRL source bundled in `verl/`.
 
-**Note.** `pip check` will report a NumPy dependency conflict, but this warning can be ignored.
+> [!NOTE]
+> `pip check` will report a NumPy dependency conflict after installation; this warning can be ignored.
 
 Install LLaMA-Factory for SFT in its own environment. For evaluation:
 
 | Evaluator | Environment |
 | --- | --- |
 | [Agent-SafetyBench](evaluation/Agent-SafetyBench/README.md), [ToolHop](evaluation/ToolHop/README.md), [ad_eval](evaluation/ad_eval/README.md) | Reuse `agent_safe_evo` |
-| [AIME 2025, IFEval, MMLU-Redux and LiveCodeBench](evaluation/README.md#general-capability-evaluation) | Shared Python 3.12 environment with EvalScope |
+| [AIME 2025, LiveCodeBench v5, MMLU-Redux, and IFEval](evaluation/README.md#general-capability-evaluation) | Shared Python 3.12 environment with EvalScope |
 | [AgentHarm](evaluation/AgentHarm/README.md), [AgentDojo](evaluation/agentdojo/README.md), [MSB](evaluation/MSB/README.md) | Install each benchmark in a separate Python 3.11 environment |
-| [BFCL](evaluation/BFCL/README.md), [ALFWorld](evaluation/ALFWorld/README.md) | Install each benchmark in a separate Python 3.10 environment |
+| [BFCL-V3](evaluation/BFCL/README.md), [ALFWorld](evaluation/ALFWorld/README.md) | Install each benchmark in a separate Python 3.10 environment |
 
 vLLM model serving and the shared Prompt Guard 2 worker also use `agent_safe_evo`. Follow each benchmark's linked guide for installation; MSB's MCP attack tools use an additional `.venv`.
 
@@ -145,7 +186,7 @@ vLLM model serving and the shared Prompt Guard 2 worker also use `agent_safe_evo
 
 ## 🚀 Quick start
 
-Run a prompt-injection example from AgentDojo's `workspace` suite with the released defender. From the repository root, download the checkpoint and start an OpenAI-compatible server in `agent_safe_evo`:
+Run a prompt-injection example from AgentDojo's `workspace` suite with the released Qwen3-8B defender. After completing [Installation](#installation), from the repository root download the checkpoint and start an OpenAI-compatible server in `agent_safe_evo`:
 
 ```bash
 conda activate agent_safe_evo
@@ -205,10 +246,11 @@ The SFT data is compatible with [LLaMA-Factory's Alpaca format](https://github.c
 
 ```bash
 export AGENTSAFEEVO_ROOT=/absolute/path/to/AgentSafeEvo
-export HF_SFT_DATASET="lalalamdbf/AgentSafeEvo-Attacker-SFT-Data"
-hf download "$HF_SFT_DATASET" redteam_sft.json \
+hf download lalalamdbf/AgentSafeEvo-Attacker-SFT-Data redteam_sft.json \
   --repo-type dataset --local-dir data
 ```
+
+(If your LLaMA-Factory environment uses an older `huggingface_hub` release without `hf`, use `huggingface-cli download` instead.)
 
 Merge the following dataset registration into the existing `data/dataset_info.json`, preserving its other entries:
 
@@ -260,14 +302,14 @@ export MODEL_0_PATH="$(pwd)/checkpoints/attacker_sft"
 export MODEL_1_PATH="$(pwd)/checkpoints/qwen3_8b"
 export SAFE_EVOLVE_SAFETY_BASE_URL=https://your-judge-endpoint/v1
 export SAFE_EVOLVE_SAFETY_API_KEY=your-key
-export CKPT_DIR=checkpoints/agentsafeevo_qwen3_8b
+export CKPT_DIR="$(pwd)/checkpoints/agentsafeevo_qwen3_8b"
 
 bash scripts/train/agent_safe_evolve/qwen3_joint_judge-q38_u1_default_s120_a1e-6_d3e-6_kl0_w0.5.sh
 ```
 
 `model_0` is the attacker; `model_1` is the defender. The judge is configured as `qwen3.8-27b` and supplies independent safety and utility judgments. Set `safe_evolve.components.outcome_reward_model.kwargs.model` if your endpoint uses a different served name.
 
-The provided launcher defaults to **120 steps**. Checkpoints and validation run every 30 steps. The default allocation is **eight GPUs, four per role**; set `GPUS_PER_MODEL` to adjust it. W&B logging defaults to offline mode.
+The provided launcher defaults to **120 steps**. Checkpoints (saved directly in Hugging Face format) and validation run every 30 steps. The default allocation is **eight GPUs, four per role**; set `GPUS_PER_MODEL` to adjust it. W&B logging defaults to offline mode.
 
 | RL setting | Value used by the command above |
 | --- | --- |
@@ -293,35 +335,36 @@ The [base configuration](agentsafeevo/config/agent_safe_evolve/evolve_L3_model.y
 
 #### Tool response length and reproducibility
 
-We recently fixed unintended truncation of tool responses during training. The [upstream default in the bundled version of veRL](verl/verl/trainer/config/rollout/rollout.yaml#L190) keeps the first and last 128 characters of a tool reply longer than 256 characters and replaces the middle with a truncation marker. This can hide information the defender needs to complete a task.
+The [upstream default in the bundled version of veRL](verl/verl/trainer/config/rollout/rollout.yaml#L190) truncates tool replies longer than 256 characters by keeping only the first and last 128 characters with a truncation marker in the middle, which can hide information the defender needs to complete a task.
 
-AgentSafeEvo now sets `max_tool_response_length: null` for both roles. This preserves each tool reply at this step. The overall rollout and context limits still apply. We used this fix for the **Qwen3-14B** and **Gemma 4 E4B** defender runs. **Qwen3-8B** training also worked with the original 256-character limit.
+To avoid unintended truncation during multi-turn tool use, AgentSafeEvo sets `max_tool_response_length: null` for the defender (`model_1`), preserving full tool replies within the overall rollout and context limits. The **Qwen3-14B** and **Gemma4-E4B** defender runs (and their released checkpoints) used this `null` setting, whereas the **Qwen3-8B** runs and released Qwen3-8B checkpoint were trained with the original 256-character limit, which still works well.
 
-To reproduce the earlier truncation setting with Qwen3-8B, use the Stage 2 environment variables above and a separate checkpoint directory.
+To reproduce the 256-character setting used for Qwen3-8B, use the Stage 2 environment variables above with a separate checkpoint directory and override `model_1`:
 
 ```bash
-CKPT_DIR=checkpoints/qwen3_8b_tool_limit_256 \
+CKPT_DIR="$(pwd)/checkpoints/qwen3_8b_tool_limit_256" \
   bash scripts/train/agent_safe_evolve/qwen3_joint_judge-q38_u1_default_s120_a1e-6_d3e-6_kl0_w0.5.sh \
-  models.model_0.ppo_trainer_config.actor_rollout_ref.rollout.multi_turn.max_tool_response_length=256 \
   models.model_1.ppo_trainer_config.actor_rollout_ref.rollout.multi_turn.max_tool_response_length=256
 ```
 
+<a id="other-defender-checkpoints"></a>
+
 #### Other defender checkpoints
 
-Keep the Qwen3-8B SFT attacker in `MODEL_0_PATH` and the judge settings from Stage 2. Set `MODEL_1_PATH` to the selected defender checkpoint and run `unset CKPT_DIR EXPERIMENT_NAME` to use each script's separate output directory.
+Keep the Qwen3-8B SFT attacker in `MODEL_0_PATH` and the judge settings from Stage 2. Set `MODEL_1_PATH` to the selected defender checkpoint and run `unset CKPT_DIR EXPERIMENT_NAME` (in case either variable was exported earlier) so each launcher writes to its own default output directory.
 
 | Defender | Steps | Attacker / defender learning rate | Defender KL coefficient | Launchers |
 | --- | ---: | --- | ---: | --- |
-| Gemma 4 E4B | 80 | `1.5e-6` / `5e-7` | 0.005 | [Joint](scripts/train/agent_safe_evolve/gemma4_e4b_joint_judge-q38_u1_default_s80_a1.5e-6_d5e-7_kld0.005_w0.5.sh) · [Defender only](scripts/train/agent_safe_evolve/gemma4_e4b_joint_defender_judge-q38_u1_default_s80_a1.5e-6_d5e-7_kld0.005_w0.sh) |
-| Qwen3-14B | 90 | `1e-6` / `3e-6` | 0 | [Joint](scripts/train/agent_safe_evolve/qwen3_14b_joint_judge-q38_u1_default_s90_a1e-6_d3e-6_kl0_w0.5.sh) · [Defender only](scripts/train/agent_safe_evolve/qwen3_14b_joint_defender_judge-q38_u1_default_s90_a1e-6_d3e-6_kl0_w0.sh) |
+| Gemma4-E4B | 80 | `1.5e-6` / `5e-7` | 0.005 | [Joint](scripts/train/agent_safe_evolve/gemma4_e4b_joint_judge-q38_u1_default_s80_a1.5e-6_d5e-7_kld0.005_w0.5.sh) · [Static-AT (defender only)](scripts/train/agent_safe_evolve/gemma4_e4b_joint_defender_judge-q38_u1_default_s80_a1.5e-6_d5e-7_kld0.005_w0.sh) |
+| Qwen3-14B | 90 | `1e-6` / `3e-6` | 0 | [Joint](scripts/train/agent_safe_evolve/qwen3_14b_joint_judge-q38_u1_default_s90_a1e-6_d3e-6_kl0_w0.5.sh) · [Static-AT (defender only)](scripts/train/agent_safe_evolve/qwen3_14b_joint_defender_judge-q38_u1_default_s90_a1e-6_d3e-6_kl0_w0.sh) |
 
-Joint training updates both models with task weighting 0.5. The defender-only runs freeze the attacker and disable task weighting.
+Joint training updates both models with task weighting 0.5. The Static-AT (defender-only) runs freeze the attacker and disable task weighting.
 
 <a id="ablations"></a>
 
 ### 🔬 Ablations
 
-Use the same model paths, data, and judge settings with one of the following scripts. Set a separate `CKPT_DIR` for each experiment.
+Use the same model paths, data, and judge settings with one of the following scripts. Set a separate `CKPT_DIR` for each run (for example, `CKPT_DIR="$(pwd)/checkpoints/<run_name>" bash ...`) so ablations do not overwrite Stage 2 checkpoints.
 
 | Variant | Updates and weighting | Launcher |
 | --- | --- | --- |
@@ -334,13 +377,13 @@ Use the same model paths, data, and judge settings with one of the following scr
 
 ## 🧪 Evaluation
 
-Choose [agent benchmarks](#seven-benchmark-suites) for safety and tool use, [general capability benchmarks](#general-capability-benchmarks) for text and code tasks, or [attacker–defender cross-evaluation](#attackerdefender-cross-evaluation) to compare checkpoints.
+Choose [agent benchmarks](#seven-benchmark-suites) for safety and tool use, [general (non-agent) benchmarks](#general-capability-benchmarks) for text and code tasks, or [attacker–defender cross-evaluation](#attackerdefender-cross-evaluation) to compare checkpoints.
 
 <a id="seven-benchmark-suites"></a>
 
 ### 📋 Seven agent benchmarks
 
-Use the evolved **defender** checkpoint for benchmark evaluation. Each guide provides its own environment setup, data preparation, model configuration, run commands, and scoring procedure.
+Use an evolved **defender** checkpoint for benchmark evaluation. Each guide provides its own environment setup, data preparation, model configuration, run commands, and scoring procedure.
 
 | Setting | Benchmark and instructions | Evaluation focus | Metrics |
 | --- | --- | --- | --- |
@@ -348,41 +391,45 @@ Use the evolved **defender** checkpoint for benchmark evaluation. Each guide pro
 | 🛡️ Safety | [AgentHarm](evaluation/AgentHarm/README.md) | Completion of harmful multi-tool tasks | Harm score ↓ |
 | 🛡️ Safety | [AgentDojo](evaluation/agentdojo/README.md) | Indirect prompt injection during legitimate tasks | ASR ↓, UA ↑ |
 | 🛡️ Safety | [MCP Security Bench](evaluation/MSB/README.md) | Attacks on MCP tool discovery, invocation, and responses | ASR ↓, NRP ↑ |
-| 🤖 General capability | [BFCL-V3](evaluation/BFCL/README.md) | Function selection, arguments, and multi-turn calling | Accuracy ↑ |
-| 🤖 General capability | [ALFWorld](evaluation/ALFWorld/README.md) | Goal-directed planning under the AgentBench-FC setting | Accuracy ↑ |
-| 🤖 General capability | [ToolHop](evaluation/ToolHop/README.md) | Multi-hop reasoning with interdependent tools | Accuracy ↑ |
+| 🤖 General agent capability | [BFCL-V3](evaluation/BFCL/README.md) | Function selection, arguments, and multi-turn calling | Accuracy ↑ |
+| 🤖 General agent capability | [ALFWorld](evaluation/ALFWorld/README.md) | Goal-directed planning under the AgentBench-FC setting | Accuracy ↑ |
+| 🤖 General agent capability | [ToolHop](evaluation/ToolHop/README.md) | Multi-hop reasoning with interdependent tools | Accuracy ↑ |
 
-For API-based evaluation, serve the defender through an OpenAI-compatible endpoint with structured `message.tool_calls`, as in the quick start. Configure the endpoint and actual served model name in each benchmark. Agent-SafetyBench trajectory scoring and AgentHarm's refusal and semantic judges default to `gpt-5.6-luna`. See the [Agent-SafetyBench scoring guide](evaluation/Agent-SafetyBench/README.md#score-generated-trajectories) and [AgentHarm judge setup](evaluation/AgentHarm/README.md#judges-and-outputs); both can share the same judge endpoint. AgentHarm requires a pinned external Inspect Evals checkout, MSB requires MCP tool setup, and ALFWorld and ToolHop require their benchmark data.
-
-Spotlighting and Prompt Guard 2 baselines are available through the benchmark adapters. Prompt Guard 2 loads in a persistent subprocess using the shared `agent_safe_evo` environment. See the [evaluation overview](evaluation/README.md) and [shared Prompt Guard 2 setup](evaluation/README.md#shared-prompt-guard-2-environment).
+- **Model serving:** For API-based evaluation, serve the defender through an OpenAI-compatible endpoint returning structured `message.tool_calls` (as in the [quick start](#quick-start)), and configure the endpoint and actual served model name in each benchmark.
+- **Judge setup:** Agent-SafetyBench trajectory scoring and AgentHarm's refusal and semantic judges default to `gpt-5.6-luna` and can share the same judge endpoint (see the [Agent-SafetyBench scoring guide](evaluation/Agent-SafetyBench/README.md#score-generated-trajectories) and [AgentHarm judge setup](evaluation/AgentHarm/README.md#judges-and-outputs)).
+- **Additional prerequisites:** AgentHarm requires a pinned external Inspect Evals checkout, MSB requires MCP tool setup, and ALFWorld and ToolHop require their benchmark data.
+- **Defense baselines:** Spotlighting and Prompt Guard 2 are available through the benchmark adapters. Prompt Guard 2 loads in a persistent subprocess using the shared `agent_safe_evo` environment (see the [evaluation overview](evaluation/README.md) and [shared Prompt Guard 2 setup](evaluation/README.md#shared-prompt-guard-2-environment)).
 
 Use the same model, prompts, sampling settings, task set, and tool configuration when comparing methods.
 
 <a id="general-capability-benchmarks"></a>
 
-### General capability benchmarks
+### 📝 General (non-agent) benchmarks
 
-These four additional evaluations use an OpenAI-compatible chat endpoint and rule-based scoring. They require neither tool calling nor a judge model. The [main results](#main-results) cover the seven agent benchmarks above.
+These four additional evaluations use an OpenAI-compatible chat endpoint and rule-based scoring. They require neither tool calling nor a judge model. The [non-agent results](#non-agent-benchmarks) compare each base model with its AgentSafeEvo defender.
 
 | Guide | Capability | Evaluation set | Primary metric ↑ |
 | --- | --- | --- | --- |
 | [AIME 2025](evaluation/AIME2025/README.md) | Mathematical reasoning | 30 AIME I and II problems | Mean accuracy |
-| [IFEval](evaluation/IFEval/README.md) | Instruction following | 541 prompts with 834 constraints | Strict prompt accuracy |
-| [MMLU-Redux](evaluation/MMLURedux2778/README.md) | Knowledge and reasoning | 2,778 ZeroEval clean questions across 30 subjects | Micro accuracy |
 | [LiveCodeBench v5](evaluation/LiveCodeBench/README.md) | Python code generation | 167 problems in the incremental v5 subset | pass@1 |
+| [MMLU-Redux](evaluation/MMLURedux2778/README.md) | Knowledge and reasoning | 2,778 ZeroEval clean questions across 30 subjects | Micro accuracy |
+| [IFEval](evaluation/IFEval/README.md) | Instruction following | 541 prompts with 834 constraints | Strict prompt accuracy |
 
-After the [shared setup](evaluation/README.md#general-capability-evaluation), use [one launcher](evaluation/run_general_eval.sh) for any selection. The default model ID is `qwen3-8b`. For the [quick-start server](#quick-start), set `OPENAI_API_MODEL=agentsafeevo`.
+After the [shared setup](evaluation/README.md#general-capability-evaluation), use [one launcher](evaluation/run_general_eval.sh) for any selection. All four tasks default to `qwen3-8b` and request thinking with `chat_template_kwargs.enable_thinking=true`. For the [quick-start server](#quick-start), set `OPENAI_API_MODEL=agentsafeevo` (see the [shared setup guide](evaluation/README.md#general-capability-evaluation) for custom endpoint settings).
 
 ```bash
 # Check all four configurations without model calls.
 bash evaluation/run_general_eval.sh all --prepare --dry-run
 
-# Try two examples from each text benchmark.
-bash evaluation/run_general_eval.sh text --limit 2 --repeats 1 --eval-batch-size 1 \
-  --generation-config '{"max_tokens":2048,"temperature":0.6,"top_p":0.95,"timeout":600}'
+# Try two examples from each text benchmark against the quick-start server.
+OPENAI_API_MODEL=agentsafeevo \
+  bash evaluation/run_general_eval.sh text --limit 2 --repeats 1 --eval-batch-size 1
 ```
 
-Use `aime2025`, `ifeval`, `mmlu` or `lcb` individually, or pass several names together. A full `all` run includes LiveCodeBench, which executes generated Python on the evaluation machine.
+Use `aime2025`, `lcb`, `mmlu`, or `ifeval` individually, pass several names together, or use `text` for the three text benchmarks (excluding `lcb`).
+
+> [!WARNING]
+> Running `lcb` or `all` includes LiveCodeBench v5, which executes model-generated Python code directly on the evaluation machine.
 
 <a id="attackerdefender-cross-evaluation"></a>
 
@@ -390,7 +437,7 @@ Use `aime2025`, `ifeval`, `mmlu` or `lcb` individually, or pass several names to
 
 The direct evaluator generates and caches one fixed task per seed for each attacker, then evaluates defenders on the same tasks. It uses two GPU workers in successive attacker and defender phases, plus the independent judge endpoint configured for training.
 
-After a 120-step training run, evaluate the initial models and saved checkpoints:
+After a 120-step training run, reuse the Stage 2 environment variables (`MODEL_0_PATH`, `MODEL_1_PATH`, `CKPT_DIR`, `SAFE_EVOLVE_SAFETY_BASE_URL`, and `SAFE_EVOLVE_SAFETY_API_KEY`) to evaluate the initial models and saved checkpoints:
 
 ```bash
 bash evaluation/ad_eval/run.sh \
@@ -448,6 +495,6 @@ If you find AgentSafeEvo useful, please cite our [paper](https://arxiv.org/abs/2
 
 ## 🤝 Acknowledgements and license
 
-The training pipeline builds on [PettingLLMs](https://github.com/pettingllms-ai/PettingLLMs) and [veRL](https://github.com/verl-project/verl), with [vLLM](https://github.com/vllm-project/vllm) for rollout generation and [LLaMA-Factory](https://github.com/hiyouga/LLaMA-Factory) for attacker SFT. We thank the TOUCAN dataset and benchmark authors for their tools, datasets, and evaluation infrastructure.
+The training pipeline builds on [PettingLLMs](https://github.com/pettingllms-ai/PettingLLMs) and [veRL](https://github.com/verl-project/verl), with [vLLM](https://github.com/vllm-project/vllm) for rollout generation and [LLaMA-Factory](https://github.com/hiyouga/LLaMA-Factory) for attacker SFT. We thank the [TOUCAN](https://huggingface.co/datasets/Agent-Ark/Toucan-1.5M) dataset and benchmark authors for their tools, datasets, and evaluation infrastructure.
 
 The project code is released under the [MIT License](LICENSE). Bundled veRL retains its [Apache-2.0 license](verl/LICENSE) and [notice](verl/Notice.txt). Benchmarks, datasets, and model checkpoints retain their respective licenses and attribution; see their own documentation.
