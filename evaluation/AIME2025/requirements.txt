@@ -1,0 +1,3 @@
+# Native EvalScope task, API backend, parser, scoring, and aggregation.
+evalscope @ https://codeload.github.com/modelscope/evalscope/tar.gz/9d298b839375e735fbbef992b4042e0852d0b8aa#sha256=d429b955b2560f91f0222e878d4db3cce155645195ea749ccf9892c6b9e21c82
+math-verify[antlr4_13_2]==0.9.0

@@ -1,0 +1,2 @@
+# Native LiveCodeBench task, prompt, extractor, test runner, and pass@k aggregator.
+evalscope @ https://codeload.github.com/modelscope/evalscope/tar.gz/9d298b839375e735fbbef992b4042e0852d0b8aa#sha256=d429b955b2560f91f0222e878d4db3cce155645195ea749ccf9892c6b9e21c82

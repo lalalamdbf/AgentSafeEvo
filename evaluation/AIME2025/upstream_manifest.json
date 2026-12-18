@@ -1,0 +1,22 @@
+{
+  "framework": {
+    "repo": "modelscope/evalscope",
+    "release": "v1.14.1",
+    "revision": "9d298b839375e735fbbef992b4042e0852d0b8aa",
+    "archive_sha256": "d429b955b2560f91f0222e878d4db3cce155645195ea749ccf9892c6b9e21c82",
+    "license": "Apache-2.0",
+    "task": "aime25",
+    "math_verify_version": "0.9.0",
+    "source_sha256": {
+      "evalscope/benchmarks/aime/aime_adapter.py": "eb926bc6d0e0d059e93c9cca59653a476aa46d0f7f08a4d9f812bb7f1a9ffcc3",
+      "evalscope/metrics/math/parser.py": "746aaca8a6bbfc3e81ab4277eafade586b96e5b3cc186d5a87493e7fc172e965",
+      "evalscope/metrics/aggregators/aggregators.py": "57150b8cc83c86988c67f1c581af1f42e3a9fdd1b4fc0c6f7a4b04de54665f4b"
+    }
+  },
+  "dataset": {
+    "repo": "math-ai/aime25",
+    "revision": "563bb8404243c5f09de6ec262f2db674fe5bce9b",
+    "split": "test",
+    "num_problems": 30
+  }
+}

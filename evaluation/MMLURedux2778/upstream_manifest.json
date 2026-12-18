@@ -1,0 +1,38 @@
+{
+  "framework": {
+    "repo": "modelscope/evalscope",
+    "release": "v1.14.1",
+    "revision": "9d298b839375e735fbbef992b4042e0852d0b8aa",
+    "archive_sha256": "d429b955b2560f91f0222e878d4db3cce155645195ea749ccf9892c6b9e21c82",
+    "license": "Apache-2.0",
+    "task": "general_mcq",
+    "math_verify_version": null,
+    "source_sha256": {
+      "evalscope/benchmarks/general_mcq/general_mcq_adapter.py": "ed5ce4840d90257fc934980981e3d59a83973a63c9f41da14ce83c98e9ff67ce",
+      "evalscope/api/benchmark/adapters/multi_choice_adapter.py": "308abff00adcdc1cceccf2e67dbe9a3fecf667ebb9868bd5766fb44ae429896a",
+      "evalscope/api/benchmark/adapters/default_data_adapter.py": "1118c0037878eda1cd74066efeb6ea96a19520b7df45eadb477c7f83c86ef793",
+      "evalscope/utils/multi_choices.py": "3931717bd5d70d05d968cb3150558355d04865337bb0f917bfd369e8e5d89320",
+      "evalscope/metrics/nlp/metrics.py": "328a694bb4496619db6c75a82ed27647c234111bbf3c1dcc988877c7eaf45cf9",
+      "evalscope/metrics/aggregators/aggregators.py": "57150b8cc83c86988c67f1c581af1f42e3a9fdd1b4fc0c6f7a4b04de54665f4b",
+      "evalscope/api/dataset/loader.py": "d49143649253fb3a72491814e1b06635e3b5f65219b31a03edfb0f52d50fbfc3"
+    }
+  },
+  "dataset": {
+    "repo": "WildEval/ZeroEval",
+    "revision": "a100ff81ecec0ed983dd3f0038d6d6bb2ab3dc1c",
+    "config": "mmlu-redux",
+    "split": "test",
+    "num_problems": 2778,
+    "num_subjects": 30,
+    "path": "mmlu-redux/test-00000-of-00001.parquet",
+    "bytes": 635210,
+    "sha256": "1a6fccbd962dcabb8fb2b6ca88ac37d7e3d494e1e772ce505aea72b51d866e8f",
+    "normalized_sha256": "a36fe071c48638776a6c194b34d01fcb7a949ed6f80a7461e7f2f77a49b27d55"
+  },
+  "reference": {
+    "repo": "WildEval/ZeroEval",
+    "revision": "8c1485edf12c6efb5f69135a562927c5ad484059",
+    "gold_mapping": "choices.index(correct_answer)",
+    "qwen_note": "Same public clean dataset size; exact Qwen setup and sample identity equivalence not asserted."
+  }
+}

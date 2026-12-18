@@ -1,22 +1,20 @@
+# Python and local environments
 __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
-# Exclude test suites from the public release.
-tests/
 .env
 .venv/
+
+# Local tests and run artifacts
+tests/
 checkpoints/
-# Download SFT data from Hugging Face instead of publishing it with the code.
-/sft_data/
-# Ignore data outside the bundled AgentSafeEvo directory.
-/data/*
 logs/
 outputs/
 wandb/
-# Include all bundled AgentSafeEvo data and subdirectories.
+
+# Only bundle the AgentSafeEvo training and validation data.
+/sft_data/
+/data/*
 !/data/agent_safe_evolve/
-!/data/agent_safe_evolve/**
-# Keep local Gemma4 training launchers out of the public release.
-/scripts/train/agent_safe_evolve/gemma4*.sh

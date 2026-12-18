@@ -1,0 +1,33 @@
+{
+  "framework": {
+    "repo": "modelscope/evalscope",
+    "release": "v1.14.1",
+    "revision": "9d298b839375e735fbbef992b4042e0852d0b8aa",
+    "archive_sha256": "d429b955b2560f91f0222e878d4db3cce155645195ea749ccf9892c6b9e21c82",
+    "license": "Apache-2.0",
+    "task": "live_code_bench",
+    "source_sha256": {
+      "live_code_bench_adapter.py": "617ff839f88318b33210319dc72f5840aef1f279c93ebfc164e4512cc8995d15",
+      "prompts.py": "d4bac18b1bed1b200262b89dda4a66c51fd752386d52bf2f776d38f44ce1cabf",
+      "load_utils.py": "2734ad421e9c3bed56952b913a32b032c3f1a979bd3af80cedc93b9bf5863089",
+      "extract_utils.py": "d14abb2fa00a4bde9e9521f670dff84185e058eee1e99c4c630e4e78726b7992",
+      "evaluate_utils.py": "ad6c6f0de58168997613461e7160ce0ae24bbe86a1401a44ac12b099e051c1d9",
+      "testing_util.py": "e5bf8f4fc5680d756471c33afffe7ff6c16f71936247b80fbc6706a198bbe58f",
+      "pass_k_utils.py": "2adae9fe55dd7c5ce81ed40d40d7467c8976eb24a368f0879b866ff9d16f46a3"
+    }
+  },
+  "dataset": {
+    "repo": "marianna13/livecodebench_code_generation_lite_parquet",
+    "revision": "e70df9620dd54c12afac5e2881355de6f9ece2e9",
+    "subset": "v5",
+    "split": "test",
+    "num_problems": 167,
+    "first_contest_date": "2024-09-22T00:00:00",
+    "last_contest_date": "2025-01-04T18:30:00",
+    "files": ["v5/test-00000-of-00002.parquet", "v5/test-00001-of-00002.parquet"]
+  },
+  "reference_implementations": {
+    "LiveCodeBench/LiveCodeBench": "28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24",
+    "open-compass/opencompass": "6288ea0db61150b6c2c1e37c01808fef66748e8c"
+  }
+}

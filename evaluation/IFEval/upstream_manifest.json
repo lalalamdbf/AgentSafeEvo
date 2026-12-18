@@ -1,0 +1,53 @@
+{
+  "framework": {
+    "repo": "modelscope/evalscope",
+    "release": "v1.14.1",
+    "revision": "9d298b839375e735fbbef992b4042e0852d0b8aa",
+    "archive_sha256": "d429b955b2560f91f0222e878d4db3cce155645195ea749ccf9892c6b9e21c82",
+    "license": "Apache-2.0",
+    "task": "ifeval",
+    "source_sha256": {
+      "evalscope/benchmarks/ifeval/ifeval_adapter.py": "dbf2e9ba477d6cbce48e1e688c252e455d536835e611c945ba85c1b660c533f4",
+      "evalscope/benchmarks/ifeval/instructions.py": "13e69085871dbfe93bb428a03e62b907dc4a821133efe9573a11d6c476f6b4f4",
+      "evalscope/benchmarks/ifeval/instructions_registry.py": "1fb2da1a666c9109522f39297b3335d6c5e215102b57cf902ec0236cc6abe7ee",
+      "evalscope/benchmarks/ifeval/instructions_util.py": "caa0bcf2b4661f5ddaf8334f7243769ea45d059e46d2bf5ed2b7b64a4a4c4d0d",
+      "evalscope/benchmarks/ifeval/utils.py": "310b7e6f82babaa53d1f94c033a1b1cb3e3aafa5d104e803b20767c01d2f7a0d",
+      "evalscope/api/benchmark/adapters/default_data_adapter.py": "1118c0037878eda1cd74066efeb6ea96a19520b7df45eadb477c7f83c86ef793",
+      "evalscope/api/dataset/loader.py": "d49143649253fb3a72491814e1b06635e3b5f65219b31a03edfb0f52d50fbfc3",
+      "evalscope/metrics/aggregators/aggregators.py": "57150b8cc83c86988c67f1c581af1f42e3a9fdd1b4fc0c6f7a4b04de54665f4b",
+      "evalscope/utils/resource_utils.py": "a772687cb97002b71ba960bc65a27561e251eac0a6031717a5a1c8e2b6aab6a5"
+    },
+    "upstream_ifeval_blob_sha": {
+      "ifeval_adapter.py": "5371c79d78c5829490ee12469e23fa69319d896c",
+      "instructions.py": "def2a11677876c788f7f6c9adc25b3eb754beca8",
+      "instructions_registry.py": "7757bbdb140d46cf277201f10b9ef2d3293356e6",
+      "instructions_util.py": "0344d925d03d2bc4a18d2112fccb1420803bb875",
+      "utils.py": "a2241554073394b22f881be298086c20a22ece31"
+    }
+  },
+  "dataset": {
+    "repo": "google/IFEval",
+    "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+    "split": "train",
+    "filename": "ifeval_input_data.jsonl",
+    "bytes": 207111,
+    "sha256": "6a85310ca8ce15eff755aa08a3a4ff931c7e273e7515ebb3c492ea85fd8288f2",
+    "prompts": 541,
+    "instruction_instances": 834,
+    "instruction_types": 25
+  },
+  "nltk": {
+    "url": "https://modelscope-open.oss-cn-hangzhou.aliyuncs.com/open_data/nltk_data/punkt_tab.zip",
+    "archive_sha256": "c2b16c23d738effbdc5789d7aa601397c13ba2819bf922fb904687f3f16657ed",
+    "english_source_sha256": {
+      "tokenizers/punkt_tab/english/abbrev_types.txt": "92a3e070f43d9b4c5534758ca40ad7343b04e7e29bfe0c2eb658a39445a4f779",
+      "tokenizers/punkt_tab/english/collocations.tab": "8e2da1225e4dd2cc9dba261ee231ccb134859e21b46006e7f472c5ee269af0cf",
+      "tokenizers/punkt_tab/english/ortho_context.tab": "4bbcca25ed3d3f06c02402abf8419b9f033b8adc06e7b482eca4e45f81a5dc4c",
+      "tokenizers/punkt_tab/english/sent_starters.txt": "f3f8535483e1dba487241b764945168123bca3209a9645e59acd1225dc76edac"
+    }
+  },
+  "dependencies": {
+    "nltk": "3.10.4",
+    "langdetect": "1.0.9"
+  }
+}

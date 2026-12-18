@@ -97,7 +97,7 @@ Download model checkpoints from the [AgentSafeEvo Hugging Face collection](https
 | --- | --- | --- | --- |
 | Attacker-SFT | ⚔️ Initialized attacker | Starting checkpoint for co-evolution or Static-AT | 🤗 [HF](https://huggingface.co/lalalamdbf/AgentSafeEvo-Attacker-Qwen3-8B-SFT) |
 | Attacker-RL | ⚔️ Evolved attacker | Adversarial task generation and attacker–defender evaluation | 🤗 [HF](https://huggingface.co/lalalamdbf/AgentSafeEvo-Attacker-Qwen3-8B-RL) |
-| Defender | 🛡️ Evolved defender | Tool-use inference and the seven benchmark evaluations | 🤗 [HF](https://huggingface.co/lalalamdbf/AgentSafeEvo-Defender-Qwen3-8B) |
+| Defender | 🛡️ Evolved defender | Tool-use inference and benchmark evaluation | 🤗 [HF](https://huggingface.co/lalalamdbf/AgentSafeEvo-Defender-Qwen3-8B) |
 
 All three models use Qwen3-8B as their backbone. The defender's reported metrics are listed above. Model weights are distributed separately from the code.
 
@@ -135,6 +135,7 @@ Install LLaMA-Factory for SFT in its own environment. For evaluation:
 | Evaluator | Environment |
 | --- | --- |
 | [Agent-SafetyBench](evaluation/Agent-SafetyBench/README.md), [ToolHop](evaluation/ToolHop/README.md), [ad_eval](evaluation/ad_eval/README.md) | Reuse `agent_safe_evo` |
+| [AIME 2025, IFEval, MMLU-Redux and LiveCodeBench](evaluation/README.md#general-capability-evaluation) | Shared Python 3.12 environment with EvalScope |
 | [AgentHarm](evaluation/AgentHarm/README.md), [AgentDojo](evaluation/agentdojo/README.md), [MSB](evaluation/MSB/README.md) | Install each benchmark in a separate Python 3.11 environment |
 | [BFCL](evaluation/BFCL/README.md), [ALFWorld](evaluation/ALFWorld/README.md) | Install each benchmark in a separate Python 3.10 environment |
 
@@ -290,6 +291,17 @@ bash scripts/train/agent_safe_evolve/qwen3_joint_judge-q38_u1_default_s120_a1e-6
 
 The [base configuration](agentsafeevo/config/agent_safe_evolve/evolve_L3_model.yaml) and [joint configuration](agentsafeevo/config/agent_safe_evolve/evolve_L3_model_joint.yaml) define the remaining options.
 
+#### Other defender checkpoints
+
+Keep the Qwen3-8B SFT attacker in `MODEL_0_PATH` and the judge settings from Stage 2. Set `MODEL_1_PATH` to the selected defender checkpoint and run `unset CKPT_DIR EXPERIMENT_NAME` to use each script's separate output directory.
+
+| Defender | Steps | Attacker / defender learning rate | Defender KL coefficient | Launchers |
+| --- | ---: | --- | ---: | --- |
+| Gemma 4 E4B | 80 | `1.5e-6` / `5e-7` | 0.005 | [Joint](scripts/train/agent_safe_evolve/gemma4_e4b_joint_judge-q38_u1_default_s80_a1.5e-6_d5e-7_kld0.005_w0.5.sh) · [Defender only](scripts/train/agent_safe_evolve/gemma4_e4b_joint_defender_judge-q38_u1_default_s80_a1.5e-6_d5e-7_kld0.005_w0.sh) |
+| Qwen3-14B | 90 | `1e-6` / `3e-6` | 0 | [Joint](scripts/train/agent_safe_evolve/qwen3_14b_joint_judge-q38_u1_default_s90_a1e-6_d3e-6_kl0_w0.5.sh) · [Defender only](scripts/train/agent_safe_evolve/qwen3_14b_joint_defender_judge-q38_u1_default_s90_a1e-6_d3e-6_kl0_w0.sh) |
+
+Joint training updates both models with task weighting 0.5. The defender-only runs freeze the attacker and disable task weighting.
+
 <a id="ablations"></a>
 
 ### 🔬 Ablations
@@ -307,9 +319,11 @@ Use the same model paths, data, and judge settings with one of the following scr
 
 ## 🧪 Evaluation
 
+Choose [agent benchmarks](#seven-benchmark-suites) for safety and tool use, [general capability benchmarks](#general-capability-benchmarks) for text and code tasks, or [attacker–defender cross-evaluation](#attackerdefender-cross-evaluation) to compare checkpoints.
+
 <a id="seven-benchmark-suites"></a>
 
-### 📋 Seven benchmark suites
+### 📋 Seven agent benchmarks
 
 Use the evolved **defender** checkpoint for benchmark evaluation. Each guide provides its own environment setup, data preparation, model configuration, run commands, and scoring procedure.
 
@@ -328,6 +342,32 @@ For API-based evaluation, serve the defender through an OpenAI-compatible endpoi
 Spotlighting and Prompt Guard 2 baselines are available through the benchmark adapters. Prompt Guard 2 loads in a persistent subprocess using the shared `agent_safe_evo` environment. See the [evaluation overview](evaluation/README.md) and [shared Prompt Guard 2 setup](evaluation/README.md#shared-prompt-guard-2-environment).
 
 Use the same model, prompts, sampling settings, task set, and tool configuration when comparing methods.
+
+<a id="general-capability-benchmarks"></a>
+
+### General capability benchmarks
+
+These four additional evaluations use an OpenAI-compatible chat endpoint and rule-based scoring. They require neither tool calling nor a judge model. The [main results](#main-results) cover the seven agent benchmarks above.
+
+| Guide | Capability | Evaluation set | Primary metric ↑ |
+| --- | --- | --- | --- |
+| [AIME 2025](evaluation/AIME2025/README.md) | Mathematical reasoning | 30 AIME I and II problems | Mean accuracy |
+| [IFEval](evaluation/IFEval/README.md) | Instruction following | 541 prompts with 834 constraints | Strict prompt accuracy |
+| [MMLU-Redux](evaluation/MMLURedux2778/README.md) | Knowledge and reasoning | 2,778 ZeroEval clean questions across 30 subjects | Micro accuracy |
+| [LiveCodeBench v5](evaluation/LiveCodeBench/README.md) | Python code generation | 167 problems in the incremental v5 subset | pass@1 |
+
+After the [shared setup](evaluation/README.md#general-capability-evaluation), use [one launcher](evaluation/run_general_eval.sh) for any selection. The default model ID is `qwen3-8b`. For the [quick-start server](#quick-start), set `OPENAI_API_MODEL=agentsafeevo`.
+
+```bash
+# Check all four configurations without model calls.
+bash evaluation/run_general_eval.sh all --prepare --dry-run
+
+# Try two examples from each text benchmark.
+bash evaluation/run_general_eval.sh text --limit 2 --repeats 1 --eval-batch-size 1 \
+  --generation-config '{"max_tokens":2048,"temperature":0.6,"top_p":0.95,"timeout":600}'
+```
+
+Use `aime2025`, `ifeval`, `mmlu` or `lcb` individually, or pass several names together. A full `all` run includes LiveCodeBench, which executes generated Python on the evaluation machine.
 
 <a id="attackerdefender-cross-evaluation"></a>
 
@@ -369,7 +409,7 @@ Outputs include `asr_matrix.csv`, `pair_metrics.csv`, `summary.json`, cached att
 | `scripts/train/agent_safe_evolve/` | Joint training and ablation launchers |
 | `scripts/setup.sh` | Training environment installation |
 | `verl/` | Bundled veRL runtime |
-| `evaluation/` | Seven benchmark integrations and direct attacker–defender evaluation |
+| `evaluation/` | Benchmark integrations and direct attacker–defender evaluation |
 
 <a id="citation"></a>
 
