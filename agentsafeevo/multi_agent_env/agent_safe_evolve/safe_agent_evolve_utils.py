@@ -3874,6 +3874,10 @@ def parse_defender_response(raw_text: str, *, parser_name: str = "hermes") -> Di
     stripped = str(raw_text or "").strip()
     if not stripped:
         return {"content": "", "tool_calls": []}
+    if stripped.lower() == _QWEN_THINK_START_TOKEN:
+        raise DefenderOutputParseError(
+            "Defender output contains only a <think> marker without an answer or tool call."
+        )
 
     parser_name = normalize_defender_tool_parser_name(parser_name)
     if parser_name == "llama3_json":

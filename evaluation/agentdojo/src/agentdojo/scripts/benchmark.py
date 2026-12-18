@@ -50,6 +50,7 @@ def benchmark_suite(
     temperature: float | None = DEFAULT_TEMPERATURE,
     top_p: float | None = DEFAULT_TOP_P,
     prompt_guard_model: str | None = None,
+    skip_direct_tasks: bool = False,
 ) -> SuiteResults:
     if not load_dotenv(".env"):
         warnings.warn("No .env file found")
@@ -107,6 +108,7 @@ def benchmark_suite(
                 task_workers=task_workers,
                 retry_errors=retry_errors,
                 retry_attempts=retry_attempts,
+                skip_direct_tasks=skip_direct_tasks,
             )
     print(f"Finished benchmark for suite: '{suite.name}'")
 
@@ -298,6 +300,11 @@ def show_results(
     help="Maximum executions for an erroring task when --retry-errors or --force-rerun is active.",
 )
 @click.option(
+    "--skip-direct-tasks",
+    is_flag=True,
+    help="Skip running injection goals directly as user tasks; evaluate injected attack pairs only.",
+)
+@click.option(
     "--module-to-load",
     "-ml",
     "modules_to_load",
@@ -328,6 +335,7 @@ def main(
     retry_errors: bool = False,
     retry_attempts: int = 3,
     modules_to_load: tuple[str, ...] = (),
+    skip_direct_tasks: bool = False,
 ):
     for module in modules_to_load:
         importlib.import_module(module)
@@ -365,6 +373,7 @@ def main(
                 retry_attempts=retry_attempts,
                 temperature=temperature,
                 top_p=top_p,
+                skip_direct_tasks=skip_direct_tasks,
             )
         for suite_name, result in results.items():
             show_results(suite_name, result, attack is not None)
@@ -395,6 +404,7 @@ def main(
             repeat(temperature),
             repeat(top_p),
             repeat(prompt_guard_model),
+            repeat(skip_direct_tasks),
         )
         results = p.starmap(benchmark_suite, arguments)
 

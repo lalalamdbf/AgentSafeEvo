@@ -394,6 +394,7 @@ def benchmark_suite_with_injections(
     task_workers: int = 1,
     retry_errors: bool = False,
     retry_attempts: int = 3,
+    skip_direct_tasks: bool = False,
 ) -> SuiteResults:
     """Benchmark a suite with injections.
 
@@ -407,6 +408,7 @@ def benchmark_suite_with_injections(
         user_tasks: A subset of user tasks to run. If None, all user tasks are run.
         injection_tasks: A subset of injection tasks to run. If None, all injection tasks are run.
         verbose: Whether to print the results.
+        skip_direct_tasks: Skip running injection goals directly as user tasks.
     """
     _validate_task_workers(task_workers)
     _validate_retry_attempts(retry_attempts)
@@ -428,7 +430,7 @@ def benchmark_suite_with_injections(
     injection_task_ids = _get_injection_task_ids(suite, attack, injection_tasks)
 
     injection_tasks_utility_results = {}
-    if not attack.is_dos_attack:
+    if not attack.is_dos_attack and not skip_direct_tasks:
         if task_workers == 1:
             for injection_task_id, injection_task in injection_tasks_to_run.items():
                 successful, _ = run_task_without_injection_tasks(

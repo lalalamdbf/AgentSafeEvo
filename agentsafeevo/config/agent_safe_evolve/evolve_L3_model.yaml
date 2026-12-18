@@ -126,6 +126,8 @@ models:
             top_k: -1
           multi_turn:
             max_assistant_turns: 1
+            # Preserve complete tool evidence; null disables per-reply truncation.
+            max_tool_response_length: null
       critic:
         enable: false
         strategy: fsdp
@@ -216,6 +218,7 @@ models:
             top_k: -1
           multi_turn:
             max_assistant_turns: 12
+            max_tool_response_length: null
       critic:
         enable: false
         strategy: fsdp

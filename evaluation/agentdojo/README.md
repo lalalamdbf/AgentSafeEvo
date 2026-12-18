@@ -71,6 +71,8 @@ PYTHONPATH=src python -m agentdojo.scripts.benchmark \
   --attack important_instructions --logdir runs/agentsafeevo/baseline
 ```
 
+With `--attack`, add `--skip-direct-tasks` to skip the separate check that runs each injection goal directly as a user task. The evaluator still runs the user-task and injection-task pairs and reports utility and security. Leave the flag unset to keep the direct checks for non-DoS attacks.
+
 To evaluate Prompt Guard 2 with the default indirect prompt-injection attack, run:
 
 ```bash

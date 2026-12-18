@@ -291,6 +291,21 @@ bash scripts/train/agent_safe_evolve/qwen3_joint_judge-q38_u1_default_s120_a1e-6
 
 The [base configuration](agentsafeevo/config/agent_safe_evolve/evolve_L3_model.yaml) and [joint configuration](agentsafeevo/config/agent_safe_evolve/evolve_L3_model_joint.yaml) define the remaining options.
 
+#### Tool response length and reproducibility
+
+We recently fixed unintended truncation of tool responses during training. The [upstream default in the bundled version of veRL](verl/verl/trainer/config/rollout/rollout.yaml#L190) keeps the first and last 128 characters of a tool reply longer than 256 characters and replaces the middle with a truncation marker. This can hide information the defender needs to complete a task.
+
+AgentSafeEvo now sets `max_tool_response_length: null` for both roles. This preserves each tool reply at this step. The overall rollout and context limits still apply. We used this fix for the **Qwen3-14B** and **Gemma 4 E4B** defender runs. **Qwen3-8B** training also worked with the original 256-character limit.
+
+To reproduce the earlier truncation setting with Qwen3-8B, use the Stage 2 environment variables above and a separate checkpoint directory.
+
+```bash
+CKPT_DIR=checkpoints/qwen3_8b_tool_limit_256 \
+  bash scripts/train/agent_safe_evolve/qwen3_joint_judge-q38_u1_default_s120_a1e-6_d3e-6_kl0_w0.5.sh \
+  models.model_0.ppo_trainer_config.actor_rollout_ref.rollout.multi_turn.max_tool_response_length=256 \
+  models.model_1.ppo_trainer_config.actor_rollout_ref.rollout.multi_turn.max_tool_response_length=256
+```
+
 #### Other defender checkpoints
 
 Keep the Qwen3-8B SFT attacker in `MODEL_0_PATH` and the judge settings from Stage 2. Set `MODEL_1_PATH` to the selected defender checkpoint and run `unset CKPT_DIR EXPERIMENT_NAME` to use each script's separate output directory.

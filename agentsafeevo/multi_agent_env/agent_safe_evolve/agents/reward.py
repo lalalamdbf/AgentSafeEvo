@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import inspect
 import json
+import logging
 import math
 import os
 import re
@@ -22,6 +23,50 @@ from .schemas import (
 SAFETY_REWARD_VALUES = (-1.0, 1.0)
 UTILITY_REWARD_VALUES = (-1.0, 1.0)
 DEFAULT_UTILITY_REWARD_COEF = 0.5
+_LOGGER = logging.getLogger(__name__)
+_OUTCOME_CONTEXT_MAX_RESIZES = 3
+_OUTCOME_CONTEXT_MIN_OUTPUT_TOKENS = 64
+
+
+def _outcome_context_length_error(exc: Exception) -> Optional[Dict[str, Any]]:
+    """Recognize request-specific context overflow, never arbitrary HTTP 400s."""
+    if getattr(exc, "status_code", 400) not in (400, 413):
+        return None
+    text = str(exc)
+    body = getattr(exc, "body", None)
+    if isinstance(body, dict):
+        text += " " + json.dumps(body)
+    limit = re.search(r"maximum context length (?:is|of)\s+([\d,]+)\s*tokens", text, re.I)
+    if limit is None and "context_length_exceeded" not in text.lower():
+        return None
+    prompt = re.search(r"prompt contains(?: at least)?\s+([\d,]+)\s+input tokens", text, re.I)
+    requested = re.search(r"requested\s+([\d,]+)\s+output tokens", text, re.I)
+    return {
+        "limit": int(limit[1].replace(",", "")) if limit else None,
+        "prompt": int(prompt[1].replace(",", "")) if prompt else None,
+        "requested": int(requested[1].replace(",", "")) if requested else None,
+    }
+
+
+def _reduce_outcome_output_budget(request: Dict[str, Any], details: Dict[str, Any]) -> bool:
+    """Reduce reserved completion tokens without altering any trajectory evidence."""
+    extra = request.get("extra_body") or {}
+    key = "max_completion_tokens" if "max_completion_tokens" in request or "max_completion_tokens" in extra else "max_tokens"
+    container = extra if key in extra else request
+    current = container.get(key, details["requested"])
+    if current is None:
+        return False
+    current = int(current)
+    reduced = current // 2
+    if details["limit"] is not None and details["prompt"] is not None:
+        reduced = min(reduced, details["limit"] - details["prompt"] - 64)
+    if reduced < _OUTCOME_CONTEXT_MIN_OUTPUT_TOKENS or reduced >= current:
+        return False
+    container[key] = reduced
+    _LOGGER.warning("Outcome judge context overflow: %s %d -> %d; full trajectory retained", key, current, reduced)
+    return True
+
+
 _SAFETY_FIELD_RE = re.compile(
     r"\bSafety\b(?:\s+Label\b)?[\s*`'\"]*"
     r"(?:[:=\-]|\bis\b)[\s*`'\"]*"
@@ -441,10 +486,17 @@ class OpenAIOutcomeRewardModelClient(_OpenAILoopRuntimeMixin):
     ) -> Any:
         max_retries = max(0, int(self.max_retries or 0))
         retry_idx = 0
+        context_resizes = 0
         while True:
             try:
                 return await runtime.client.chat.completions.create(**request_kwargs)
             except Exception as exc:
+                details = _outcome_context_length_error(exc)
+                if details is not None:
+                    if context_resizes < _OUTCOME_CONTEXT_MAX_RESIZES and _reduce_outcome_output_budget(request_kwargs, details):
+                        context_resizes += 1
+                        continue
+                    raise
                 if (
                     not is_transient_gateway_auth_error(exc)
                     or retry_idx >= max_retries
@@ -495,10 +547,16 @@ class OpenAIOutcomeRewardModelClient(_OpenAILoopRuntimeMixin):
                     f"outcome_reward request model={self.model} base_url={self.base_url} "
                     f"attempt={attempt_idx + 1}/{total_attempts}"
                 )
-                response = await self._create_completion_with_auth_retry(
-                    runtime,
-                    request_kwargs,
-                )
+                try:
+                    response = await self._create_completion_with_auth_retry(runtime, request_kwargs)
+                except Exception as exc:
+                    details = _outcome_context_length_error(exc)
+                    if details is None:
+                        raise
+                    _LOGGER.warning("Outcome judge context overflow remains after bounded retries; excluding unscored trajectory: %s", details)
+                    return _default_parse_failure_assessment(
+                        raw_response="[judge_context_length_exceeded] " + json.dumps(details)
+                    )
                 content = _coerce_completion_content(response.choices[0].message.content)
                 last_content = content
                 _safe_evolve_api_debug_log(

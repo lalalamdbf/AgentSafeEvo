@@ -80,7 +80,8 @@ class MultiTurnConfig(BaseConfig):
     max_user_turns: Optional[int] = None
     # Concurrency limit for tool execution. Every tool call emitted in a turn is executed.
     max_parallel_calls: int = 1
-    max_tool_response_length: int = 256
+    # Character limit per tool reply; None preserves the complete response.
+    max_tool_response_length: Optional[int] = 256
     tool_response_truncate_side: str = "middle"
     use_inference_chat_template: bool = False
     tokenization_sanity_check_mode: str = "strict"
