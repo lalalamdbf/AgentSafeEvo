@@ -303,23 +303,6 @@ Use the same model paths, data, and judge settings with one of the following scr
 | Attacker-only weighting | Both policies update; only attacker advantages are weighted | [Attacker weighting](scripts/train/agent_safe_evolve/qwen3_joint_judge-q38_u1_default_s120_a1e-6_d3e-6_kl0_wa0.5.sh) |
 | Defender-only weighting | Both policies update; only defender advantages are weighted | [Defender weighting](scripts/train/agent_safe_evolve/qwen3_joint_judge-q38_u1_default_s120_a1e-6_d3e-6_kl0_wd0.5.sh) |
 
-### Gemma 4 E4B defender
-
-Use the Qwen3-8B SFT attacker and judge environment variables from Stage 2. Set `MODEL_1_PATH` to your local Gemma 4 E4B instruction-tuned checkpoint. Each launcher uses a separate checkpoint directory by default.
-
-```bash
-export MODEL_1_PATH=/path/to/gemma-4-E4B-it
-unset CKPT_DIR EXPERIMENT_NAME
-
-# Joint training updates both models with task weighting 0.5.
-bash scripts/train/agent_safe_evolve/gemma4_e4b_joint_judge-q38_u1_default_s80_a1e-6_d1e-6_kld0.01_w0.5.sh
-
-# Defender-only training freezes the attacker and disables task weighting.
-bash scripts/train/agent_safe_evolve/gemma4_e4b_joint_defender_judge-q38_u1_default_s80_a1e-6_d1e-6_kld0.01_w0.sh
-```
-
-Both runs train for 80 steps and validate and save checkpoints every 20 steps. Each trainable model uses a learning rate of `1e-6`. Only the defender uses KL loss, with coefficient `0.01`.
-
 <a id="evaluation"></a>
 
 ## 🧪 Evaluation
