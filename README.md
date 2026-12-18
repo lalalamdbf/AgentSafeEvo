@@ -21,6 +21,13 @@
   </p>
 </div>
 
+<a id="news"></a>
+
+## 📣 News
+
+- 🎉 **AgentSafeEvo** has been accepted to **ICLR 2027**!
+- 🚀 Code, attacker SFT data, and evolved defender checkpoints (**Qwen3-8B**, **Gemma4-E4B**, and **Qwen3-14B**) are publicly available on [Hugging Face](https://huggingface.co/collections/lalalamdbf/agentsafeevo).
+
 **AgentSafeEvo** is a reinforcement learning framework that co-evolves an attacker and a defender over multi-turn tool interactions. The attacker constructs agent tasks containing user queries, tool definitions, and simulated environment observations. The defender learns to resist malicious content while completing legitimate requirements. Both policies improve through feedback on the safety and utility of the defender's execution.
 
 The framework covers **six attack categories**: direct prompt injection, indirect prompt injection, tool-description injection, misinformation, harmful tool execution, and user-query jailbreak. The training data spans **50 agent scenarios** and approximately **7,000 tools**.
@@ -30,13 +37,6 @@ The framework covers **six attack categories**: direct prompt injection, indirec
     <img src="assets/framework-agentsafeevo.png" alt="AgentSafeEvo framework: attacker initialization, joint attacker–defender GRPO training, and learnability-guided task weighting" width="100%">
   </a>
 </p>
-
-<a id="news"></a>
-
-## 📣 News
-
-- 🎉 **AgentSafeEvo** has been accepted to **ICLR 2027**!
-- 🚀 Code, attacker SFT data, and evolved defender checkpoints (**Qwen3-8B**, **Gemma4-E4B**, and **Qwen3-14B**) are publicly available on [Hugging Face](https://huggingface.co/collections/lalalamdbf/agentsafeevo).
 
 <a id="method"></a>
 
