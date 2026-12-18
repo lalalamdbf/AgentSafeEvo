@@ -14,7 +14,7 @@ fi
 
 DATA_DIR="${LCB_DATA_DIR:-$SCRIPT_DIR/data}"
 export HF_HOME="${HF_HOME:-$DATA_DIR/huggingface}"
-DEFAULT_GENERATION_CONFIG='{"max_tokens":32768,"temperature":0.6,"top_p":0.95,"timeout":600}'
+DEFAULT_GENERATION_CONFIG='{"max_tokens":32768,"temperature":0.6,"top_p":0.95,"timeout":600,"extra_body":{"chat_template_kwargs":{"enable_thinking":true}}}'
 
 exec "$EVALSCOPE_PYTHON" "$SCRIPT_DIR/launch_eval.py" \
   --model "${OPENAI_API_MODEL:-qwen3-8b}" \

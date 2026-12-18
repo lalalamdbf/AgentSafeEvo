@@ -33,13 +33,11 @@ bash run_eval.sh
 
 The default is one generation per problem, concurrency 5, temperature 0.6, top-p 0.95, maximum output 32768 tokens, and request timeout 600 seconds. The output budget plus the question must fit the server's total context window. These are launch settings for reasoning-model evaluation, not a claim to reproduce every upstream model's sampling recipe. The native code-generation prompt remains unchanged.
 
-For a server supporting `enable_thinking`:
+The launcher requests `chat_template_kwargs.enable_thinking=true` by default. Both `--generation-config` and `LCB_GENERATION_CONFIG` replace the entire generation configuration. Keep the thinking flag in [custom configurations](../README.md#general-capability-evaluation). Use the server's reasoning parser to return `reasoning_content` separately so code extraction uses the final answer.
 
 ```bash
-bash run_eval.sh --repeats 3 --generation-config '{"max_tokens":32768,"temperature":0.6,"top_p":0.95,"timeout":600,"extra_body":{"chat_template_kwargs":{"enable_thinking":true}}}'
+bash run_eval.sh --repeats 3
 ```
-
-The same arguments work with `run_docker.sh`. `LCB_GENERATION_CONFIG` can hold the generation JSON. A supplied generation configuration replaces it as a whole. Returned `reasoning_content` is retained in trajectories; code extraction uses final output. If your server mixes unpaired thinking tags into `content`, use its reasoning parser or EvalScope's native `filters.remove_until` option. No local thinking-text parser is added.
 
 `--repeats 3` evaluates **501 candidate programs**, grouped by the 167 original problems, and computes native mean accuracy and pass@1..3. This is not majority voting. `--eval-batch-size` controls native concurrency. The task's native primary metric is pass@1. Scores in JSON are ratios; console reports may display percentages.
 

@@ -35,8 +35,7 @@ From `evaluation/IFEval`, set the endpoint and model ID to match your server. Th
 export OPENAI_API_MODEL=qwen3-8b
 export OPENAI_BASE_URL=http://127.0.0.1:8000/v1
 export OPENAI_API_KEY=EMPTY
-bash run_eval.sh --limit 2 --repeats 1 --eval-batch-size 1 \
-  --generation-config '{"max_tokens":2048,"temperature":0.6,"top_p":0.95,"timeout":600}'
+bash run_eval.sh --limit 2 --repeats 1 --eval-batch-size 1
 ```
 
 For the full run, use the following command.
@@ -45,13 +44,13 @@ For the full run, use the following command.
 bash run_eval.sh
 ```
 
-For full runs, the launcher requests reasoning through
-`chat_template_kwargs.enable_thinking`. It defaults to 38,912 output tokens,
+The launcher requests `chat_template_kwargs.enable_thinking=true` by default.
+A full run uses up to 38,912 output tokens per response,
 temperature 0.6, top-p 0.95, concurrency 30, and three samples per prompt. That
 produces **1,623 responses per model** and **2,502 instruction checks per strict
 or loose metric**. Both prompts and output budget must fit the serving context.
 
-For a smaller context or an endpoint that rejects `enable_thinking`, use the [short generation configuration](../README.md#general-capability-evaluation). Trailing EvalScope arguments override the launcher defaults.
+If you override `--generation-config`, include the thinking flag because EvalScope replaces the entire configuration.
 
 Use the inference server's reasoning parser to return thinking separately. EvalScope scores the final answer text and retains separate reasoning in saved predictions.
 

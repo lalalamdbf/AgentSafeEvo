@@ -39,11 +39,10 @@ From `evaluation/MMLURedux2778`, set the endpoint and model ID to match your ser
 export OPENAI_API_MODEL=qwen3-8b
 export OPENAI_BASE_URL=http://127.0.0.1:8000/v1
 export OPENAI_API_KEY=EMPTY
-bash run_eval.sh --limit 2 --repeats 1 --eval-batch-size 1 \
-  --generation-config '{"max_tokens":2048,"temperature":0.6,"top_p":0.95,"timeout":600}'
+bash run_eval.sh --limit 2 --repeats 1 --eval-batch-size 1
 ```
 
-For full runs, the launcher requests `chat_template_kwargs.enable_thinking=true` and allows up to 38,912 output tokens. For a smaller context or an endpoint that rejects the extra field, use the [short generation configuration](../README.md#general-capability-evaluation).
+The launcher requests `chat_template_kwargs.enable_thinking=true` by default and allows up to 38,912 output tokens. If you override `--generation-config`, include the thinking flag because EvalScope replaces the entire configuration.
 
 Choose one full run. The default uses one sample per question and concurrency 30.
 

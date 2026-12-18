@@ -43,13 +43,9 @@ Data are downloaded by EvalScope from the native Hugging Face source, `math-ai/a
 
 ## Reasoning / thinking
 
-Pass the model server's supported thinking option through EvalScope's native `generation_config.extra_body`. For a server accepting `enable_thinking`:
+The launcher requests `chat_template_kwargs.enable_thinking=true` by default. Both `--generation-config` and `AIME2025_GENERATION_CONFIG` replace the entire generation configuration. Keep the thinking flag in [custom configurations](../README.md#general-capability-evaluation).
 
-```bash
-bash run_eval.sh --generation-config '{"max_tokens":32768,"temperature":0.6,"top_p":0.95,"timeout":600,"extra_body":{"chat_template_kwargs":{"enable_thinking":true}}}'
-```
-
-This replaces the generation configuration as a whole. `AIME2025_GENERATION_CONFIG` can also hold this JSON. Thinking is not forced by default; server defaults apply. EvalScope retains separately returned reasoning content and scores the final text. Use the inference engine's reasoning parser to return thinking in `reasoning_content`; see [EvalScope's thinking-output FAQ](https://github.com/modelscope/evalscope/blob/9d298b839375e735fbbef992b4042e0852d0b8aa/docs/en/get_started/faq.md).
+EvalScope retains separately returned reasoning content and scores the final text. Use the inference engine's reasoning parser to return thinking in `reasoning_content`; see [EvalScope's thinking-output FAQ](https://github.com/modelscope/evalscope/blob/9d298b839375e735fbbef992b4042e0852d0b8aa/docs/en/get_started/faq.md).
 
 ## Scoring and outputs
 

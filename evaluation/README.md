@@ -62,11 +62,10 @@ bash evaluation/run_general_eval.sh all --prepare --dry-run
 
 ### 3. Try two examples per task
 
-The [launcher](run_general_eval.sh) runs the selected tasks in order on this machine. Use `text` for the three text benchmarks. The example limits concurrency and output length and leaves thinking settings to the server.
+The [launcher](run_general_eval.sh) runs the selected tasks in order on this machine. Use `text` for the three text benchmarks. This command runs two prompts per task, one at a time, using each task’s default output limit and thinking settings.
 
 ```bash
-bash evaluation/run_general_eval.sh text --limit 2 --repeats 1 --eval-batch-size 1 \
-  --generation-config '{"max_tokens":2048,"temperature":0.6,"top_p":0.95,"timeout":600}'
+bash evaluation/run_general_eval.sh text --limit 2 --repeats 1 --eval-batch-size 1
 ```
 
 To test the data, scoring and report pipeline without a model endpoint, append `--eval-type mock_llm --model mock-test` to the command above. The mock backend returns placeholder answers. Its scores have no bearing on model quality.
@@ -93,7 +92,7 @@ bash evaluation/run_general_eval.sh livecodebench
 bash evaluation/run_general_eval.sh all
 ```
 
-IFEval and MMLU-Redux request `chat_template_kwargs.enable_thinking=true` by default. AIME and LiveCodeBench follow the server default. If your endpoint rejects the extra field, pass a complete `--generation-config` as in the two-example test, adjusting `max_tokens` for your model. This replaces the whole generation configuration. Match the prompt, thinking mode, sampling settings and repeat count when comparing models. Keep limited tests separate from full runs.
+All four tasks request thinking by default. The server must support `chat_template_kwargs.enable_thinking`. A custom `--generation-config` or task-specific generation environment variable replaces the entire generation configuration. Keep `"extra_body":{"chat_template_kwargs":{"enable_thinking":true}}` in any override to request thinking. Check the saved `configs/task_config.yaml` for the request settings and `predictions/` for separately returned reasoning.
 
 **LiveCodeBench executes generated Python locally** when you select `livecodebench`, `lcb` or `all`. Use a dedicated evaluation worker. The unified launcher calls each task's original `run_eval.sh` directly and has no Docker dependency.
 
