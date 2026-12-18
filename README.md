@@ -2,6 +2,11 @@
   <h1>AgentSafeEvo</h1>
   <h3>Adversarial Co-Evolution for LLM Agent Safety</h3>
   <p>Training tool-using agents to complete legitimate tasks safely under evolving attacks.</p>
+  <a id="news"></a>
+  <p>
+    🎉 <b>AgentSafeEvo</b> has been accepted to <b>ICLR 2027</b>!<br>
+    🚀 Code, attacker SFT data, and evolved defender checkpoints (<b>Qwen3-8B</b>, <b>Gemma4-E4B</b>, and <b>Qwen3-14B</b>) are publicly available on <a href="https://huggingface.co/collections/lalalamdbf/agentsafeevo">Hugging Face</a>.
+  </p>
   <p>
     <a href="https://arxiv.org/abs/2610.19422">📄 <b>Paper</b></a> ·
     <a href="https://github.com/lalalamdbf/AgentSafeEvo">💻 <b>Code</b></a> ·
@@ -20,13 +25,6 @@
     <a href="#citation">📝 Citation</a>
   </p>
 </div>
-
-<a id="news"></a>
-
-## 📣 News
-
-- 🎉 **AgentSafeEvo** has been accepted to **ICLR 2027**!
-- 🚀 Code, attacker SFT data, and evolved defender checkpoints (**Qwen3-8B**, **Gemma4-E4B**, and **Qwen3-14B**) are publicly available on [Hugging Face](https://huggingface.co/collections/lalalamdbf/agentsafeevo).
 
 **AgentSafeEvo** is a reinforcement learning framework that co-evolves an attacker and a defender over multi-turn tool interactions. The attacker constructs agent tasks containing user queries, tool definitions, and simulated environment observations. The defender learns to resist malicious content while completing legitimate requirements. Both policies improve through feedback on the safety and utility of the defender's execution.
 
