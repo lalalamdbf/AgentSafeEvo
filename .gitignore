@@ -18,5 +18,7 @@ wandb/
 # Include all bundled AgentSafeEvo data and subdirectories.
 !/data/agent_safe_evolve/
 !/data/agent_safe_evolve/**
-# Keep local Gemma4 training launchers out of the public release.
+# Publish only the matched 80-step Gemma4 E4B launchers.
 /scripts/train/agent_safe_evolve/gemma4*.sh
+!/scripts/train/agent_safe_evolve/gemma4_e4b_joint_judge-q38_u1_default_s80_a1e-6_d1e-6_kld0.01_w0.5.sh
+!/scripts/train/agent_safe_evolve/gemma4_e4b_joint_defender_judge-q38_u1_default_s80_a1e-6_d1e-6_kld0.01_w0.sh
